@@ -3881,24 +3881,46 @@ function winSafeName(s){
 }
 
 // IndexedDB store for folder handles (handles can't go in localStorage)
+// Every step has a time limit: if the browser's storage or folder permission stops answering,
+// we say so instead of waiting forever with no message.
+const SP_TIMEOUT_MS=5000;
+const SP_STUCK_MSG='The SharePoint folder connection isn\'t responding. Close other tracker tabs, fully quit Chrome (⋯ › Exit) and reopen. If it still happens, reconnect the folder.';
+class SpStuckError extends Error{ constructor(step){ super(SP_STUCK_MSG); this.name='SpStuckError'; this.step=step; } }
+function _spTimeout(p,step){
+  let t; return Promise.race([p,new Promise((_,rej)=>{ t=setTimeout(()=>rej(new SpStuckError(step)),SP_TIMEOUT_MS); })])
+    .finally(()=>clearTimeout(t));
+}
+function spStuckToast(e){ console.warn('[sharepoint] not responding at:',e?.step); toast(SP_STUCK_MSG,'error',12000); }
 function _hdb(){
   return new Promise((res,rej)=>{
     const r=indexedDB.open('bt-sharepoint',1);
     r.onupgradeneeded=()=>r.result.createObjectStore('handles');
     r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+    r.onblocked=()=>rej(new SpStuckError('folder storage blocked by another tab'));
   });
 }
+// Returns the saved handle, null if none saved, or throws SpStuckError if storage hangs
 async function _hget(key){
-  try{ const db=await _hdb(); return await new Promise((res,rej)=>{
-    const q=db.transaction('handles').objectStore('handles').get(key);
-    q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); });
-  }catch(e){ return null; }
+  try{
+    return await _spTimeout((async()=>{
+      const db=await _hdb();
+      try{ return await new Promise((res,rej)=>{
+        const q=db.transaction('handles').objectStore('handles').get(key);
+        q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
+      finally{ db.close(); }
+    })(),'reading folder storage');
+  }catch(e){ if(e instanceof SpStuckError) throw e; return null; }
 }
 async function _hset(key,val){
-  const db=await _hdb(); return new Promise((res,rej)=>{
-    const t=db.transaction('handles','readwrite'); t.objectStore('handles').put(val,key);
-    t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); });
+  return _spTimeout((async()=>{
+    const db=await _hdb();
+    try{ await new Promise((res,rej)=>{
+      const t=db.transaction('handles','readwrite'); t.objectStore('handles').put(val,key);
+      t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+    finally{ db.close(); }
+  })(),'saving folder storage');
 }
+const _spQueryPerm=h=>_spTimeout(h.queryPermission({mode:'readwrite'}),'checking folder permission');
 
 // Section markup for one target (used by the Files tab)
 function spSectionHtml(item,kind,files){
@@ -3960,9 +3982,16 @@ async function refreshSpStatus(kind){
   if(!('showDirectoryPicker' in window)){
     el.innerHTML='<span style="color:var(--amber)">SharePoint saving needs desktop Chrome or Edge</span>'; return;
   }
-  const h=await _hget(SP_TARGETS[kind].handleKey);
+  let h, perm='prompt';
+  try{
+    h=await _hget(SP_TARGETS[kind].handleKey);
+    if(h){ try{ perm=await _spQueryPerm(h); }catch(e){ if(e instanceof SpStuckError) throw e; } }
+  }catch(e){
+    console.warn('[sharepoint] status check not responding at:',e?.step);
+    el.innerHTML=`<span style="color:var(--red)" title="${esc(SP_STUCK_MSG)}">⚠ Folder connection not responding</span> <button class="btn btn-ghost btn-xs" onclick="refreshSpStatus('${kind}')">Retry</button> <button class="btn btn-ghost btn-xs" onclick="connectSpFolder('${kind}')">Reconnect</button>`;
+    return;
+  }
   if(!h){ el.innerHTML=`<button class="btn btn-sm" onclick="connectSpFolder('${kind}')">📁 Connect ${SP_TARGETS[kind].noun} folder</button>`; return; }
-  let perm='prompt'; try{ perm=await h.queryPermission({mode:'readwrite'}); }catch(e){}
   el.innerHTML=perm==='granted'
     ?`<span style="color:var(--green)">✓ SharePoint folder connected</span> <button class="btn btn-ghost btn-xs" onclick="connectSpFolder('${kind}')">Change</button>`
     :`<button class="btn btn-sm" onclick="reconnectSpFolder('${kind}')">🔓 Reconnect folder</button>`;
@@ -3978,29 +4007,52 @@ async function connectSpFolder(kind){
     }
     await _hset(T.handleKey,h);
     toast(`${T.title.replace(/^\S+\s/,'')} folder connected ✓`);
-  }catch(e){ if(e.name!=='AbortError') toast('Could not connect folder: '+e.message,'error'); }
+  }catch(e){
+    if(e instanceof SpStuckError) toast('The browser\'s saved folder connections are stuck. Press F12 › Application › IndexedDB › bt-sharepoint › Delete database, reload, then connect the folder again.','error',20000);
+    else if(e.name!=='AbortError') toast('Could not connect folder: '+e.message,'error');
+  }
   refreshSpStatus(kind);
 }
 
 async function reconnectSpFolder(kind){
-  const h=await _hget(SP_TARGETS[kind].handleKey); if(!h) return connectSpFolder(kind);
+  let h;
+  try{ h=await _hget(SP_TARGETS[kind].handleKey); }catch(e){ spStuckToast(e); refreshSpStatus(kind); return; }
+  if(!h) return connectSpFolder(kind);
   try{ await h.requestPermission({mode:'readwrite'}); }catch(e){}
   refreshSpStatus(kind);
 }
 
+// Returns the folder handle, or null if not connected / permission refused.
+// Throws SpStuckError if the browser stops answering (callers show SP_STUCK_MSG).
 async function getSpRoot(kind){
   const h=await _hget(SP_TARGETS[kind].handleKey); if(!h) return null;
   try{
-    if(await h.queryPermission({mode:'readwrite'})==='granted') return h;
+    if(await _spQueryPerm(h)==='granted') return h;
+    // No time limit here: this can wait on the user answering Chrome's permission prompt
     if(await h.requestPermission({mode:'readwrite'})==='granted') return h;
-  }catch(e){}
+  }catch(e){ if(e instanceof SpStuckError) throw e; }
   return null;
+}
+// For the up-front checks: true if connected, otherwise shows the right message and returns false
+async function spRootReady(kind,connectMsg){
+  try{ if(await getSpRoot(kind)) return true; toast(connectMsg,'error'); }
+  catch(e){ spStuckToast(e); }
+  refreshSpStatus(kind); return false;
 }
 
 function handleSpUpload(e,kind){ const f=e.target.files[0]; e.target.value=''; if(f) processSpFile(f,kind); }
 
 // Writes one file into the target's SharePoint folder. Returns {finalName,spPath,url} or null (after a toast).
+// Never throws, so no caller can fail without a message.
 async function saveFileToSp(f,kind,item){
+  try{ return await _saveFileToSp(f,kind,item); }
+  catch(e){
+    if(e instanceof SpStuckError){ spStuckToast(e); refreshSpStatus(kind); }
+    else { console.error('[sharepoint] save failed:',e); toast(`SharePoint save failed for ${f?.name||'file'}: ${e?.message||e}`,'error',8000); }
+    return null;
+  }
+}
+async function _saveFileToSp(f,kind,item){
   const T=SP_TARGETS[kind];
   const route=T.route(item);
   if(!route){ toast(`No ${T.noun} folder set for "${item.category}"`,'error'); return null; }
@@ -4032,12 +4084,12 @@ async function saveFileToSp(f,kind,item){
   try{
     const fh=await dir.getFileHandle(finalName,{create:true});
     const w=await fh.createWritable(); await w.write(f); await w.close();
-  }catch(e){ toast('SharePoint save failed: '+e.message,'error'); return null; }
+  }catch(e){ toast('SharePoint save failed: '+e.message,'error',8000); return null; }
   return {finalName,spPath,url:spWebUrl(kind,spPath)};
 }
 
 async function processSpFile(f,kind){
-  const item=data.find(i=>i.id===currentItemId); if(!item) return;
+  const item=data.find(i=>i.id===currentItemId); if(!item){ toast('Upload stopped: the item card isn\'t open any more. Reopen it and try again.','error'); return; }
   toast('Saving to SharePoint…');
   const saved=await saveFileToSp(f,kind,item); if(!saved) return;
   const {finalName,spPath,url}=saved;
@@ -4241,26 +4293,29 @@ document.addEventListener('paste',e=>{
 
 function handleImgUpload(e){ handleImgFiles(e.target.files); }
 
-function handleImgFiles(files){
-  const item=data.find(i=>i.id===currentItemId); if(!item) return;
-  const list=[...files];
-  const process=async idx=>{
-    if(idx>=list.length){ if(currentItemId===item.id&&$('imageGrid')) renderImagesTab(item); return; }
-    const f=list[idx];
+async function handleImgFiles(files){
+  const item=data.find(i=>i.id===currentItemId); if(!item){ toast('Upload stopped: the item card isn\'t open any more. Reopen it and try again.','error'); return; }
+  const list=[...files]; if(!list.length) return;
+  let ok=0;
+  for(const [idx,f] of list.entries()){
     toast(`Saving ${/\.mp4$/i.test(f.name)?'video':'image'} ${list.length>1?(idx+1)+'/'+list.length+' ':''}to SharePoint…`);
     const saved=await saveFileToSp(f,'media',item);
-    if(saved){
-      try{
-        const id=newId();
-        await SB.post('file_links',{id,item_id:item.id,name:saved.finalName,url:saved.url,added_date:todayISO(),is_upload:true,file_size:f.size,is_image:true,kind:'media',sp_path:saved.spPath});
-        await SB.patch(`items?id=eq.${item.id}`,{updated_at:new Date().toISOString()});
-        item.images=item.images||[];
-        item.images.push({id,name:saved.finalName,url:saved.url,kind:'media',spPath:saved.spPath,uploadDate:todayISO(),localUrl:URL.createObjectURL(f)});
-      }catch(e){ toast('Saved to SharePoint, but linking it in the tracker failed: '+e.message,'error'); }
+    if(!saved){
+      // Folder connection stuck or missing: the rest would fail the same way, so stop here
+      if(idx<list.length-1) toast(`Stopped — ${list.length-idx-1} more file${list.length-idx-1>1?'s':''} not saved`,'error',8000);
+      break;
     }
-    process(idx+1);
-  };
-  process(0);
+    try{
+      const id=newId();
+      await SB.post('file_links',{id,item_id:item.id,name:saved.finalName,url:saved.url,added_date:todayISO(),is_upload:true,file_size:f.size,is_image:true,kind:'media',sp_path:saved.spPath});
+      await SB.patch(`items?id=eq.${item.id}`,{updated_at:new Date().toISOString()});
+      item.images=item.images||[];
+      item.images.push({id,name:saved.finalName,url:saved.url,kind:'media',spPath:saved.spPath,uploadDate:todayISO(),localUrl:URL.createObjectURL(f)});
+      ok++;
+    }catch(e){ toast('Saved to SharePoint, but linking it in the tracker failed: '+e.message,'error',8000); }
+  }
+  if(ok) toast(`${ok} ${ok>1?'files':'file'} saved to SharePoint ✓`);
+  if(currentItemId===item.id&&$('imageGrid')) renderImagesTab(item);
 }
 
 async function delImg(imgId, idx){
@@ -5709,10 +5764,10 @@ $('confirmOkBtn').addEventListener('click',()=>{ if(_cb) _cb(); closeConfirm(); 
 // ═══════════════════════════════════════
 // TOAST
 // ═══════════════════════════════════════
-function toast(msg,type='success'){
+function toast(msg,type='success',ms){
   const w=$('toastWrap'), el=document.createElement('div');
   el.className=`toast ${type}`; el.innerHTML=`<span>${type==='success'?'✓':'✗'}</span> ${esc(msg)}`;
-  w.appendChild(el); setTimeout(()=>el.remove(),3500);
+  w.appendChild(el); setTimeout(()=>el.remove(),ms||3500);
 }
 
 // ═══════════════════════════════════════
@@ -6952,8 +7007,8 @@ async function reqSpReady(files){
   if(!('showDirectoryPicker' in window)){ toast('Sending files needs desktop Chrome or Edge','error'); return false; }
   const needMedia=files.some(f=>REQ_MEDIA_EXTS.has((f.name.split('.').pop()||'').toLowerCase()));
   const needOther=files.some(f=>!REQ_MEDIA_EXTS.has((f.name.split('.').pop()||'').toLowerCase()));
-  if(needMedia&&!(await getSpRoot('media'))){ toast('Connect the Media folder first (link under the message box)','error'); refreshSpStatus('media'); return false; }
-  if(needOther&&!(await getSpRoot('request'))){ toast('Connect the Quotations folder first (link under the message box)','error'); refreshSpStatus('request'); return false; }
+  if(needMedia&&!(await spRootReady('media','Connect the Media folder first (link under the message box)'))) return false;
+  if(needOther&&!(await spRootReady('request','Connect the Quotations folder first (link under the message box)'))) return false;
   return true;
 }
 async function sendReqMsg(id){
@@ -7097,8 +7152,8 @@ async function copyRequestFilesToSp(reqId,itemId){
   // Ask for folder permission first, while we still have the click
   const needMedia=_reqFiles.some(f=>!f.sp_path&&!f.is_completion&&REQ_MEDIA_EXTS.has(f.name.split('.').pop().toLowerCase()));
   const needOther=_reqFiles.some(f=>!f.sp_path&&!f.is_completion&&!REQ_MEDIA_EXTS.has(f.name.split('.').pop().toLowerCase()));
-  if(needMedia&&!(await getSpRoot('media'))){ toast('Connect the Media folder first (open the item → Media tab → Connect)','error'); return; }
-  if(needOther&&!(await getSpRoot('request'))){ toast('Connect the Quotations folder first (open the item → Files tab → Connect)','error'); return; }
+  if(needMedia&&!(await spRootReady('media','Connect the Media folder first (open the item → Media tab → Connect)'))) return;
+  if(needOther&&!(await spRootReady('request','Connect the Quotations folder first (open the item → Files tab → Connect)'))) return;
   let files;
   try{ files=await SB.get(`request_files?request_id=eq.${reqId}&sp_path=is.null&is_completion=is.false&select=*&order=created_at.asc`); }
   catch(e){ toast('Could not read request files: '+e.message,'error'); return; }
