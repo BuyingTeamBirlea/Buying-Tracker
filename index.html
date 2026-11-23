@@ -7519,6 +7519,71 @@ async function emailDismissOne(id){
   }catch(e){ toast('Failed: '+e.message,'error'); }
 }
 
+// Dismiss / restore one or more emails. status: 'dismissed' | 'new'
+async function emailSetStatus(ids,status){
+  ids=(ids||[]).filter(Boolean); if(!ids.length){ toast('Nothing selected','error'); return; }
+  const run=async()=>{
+    const by=getStoredSession()?.user?.email||'';
+    const patch=status==='new'
+      ?{status:'new',processed_at:null,processed_by:null,suggestion_dismissed:false}
+      :{status,suggestion_dismissed:true,processed_at:new Date().toISOString(),processed_by:by};
+    try{
+      await SB.patch(`email_updates?id=in.(${ids.join(',')})`,patch);
+      ids.forEach(id=>_emEditing.delete(id));
+      toast(status==='new'?`Moved back to New`:`${ids.length} email${ids.length>1?'s':''} dismissed`);
+      emailHandled=null; await loadEmails();
+      if(currentPage==='emails'&&_emailView==='handled') setEmailView('handled');
+    }catch(e){ toast('Failed: '+e.message,'error'); }
+  };
+  if(status==='dismissed'&&ids.length>1) confirmAction(`Dismiss ${ids.length} emails?`,'They leave New. Nothing is added to any timeline.',run);
+  else await run();
+}
+
+// Unmatched email → item. Also remembers the email's ref code for that item (email_ref_aliases),
+// so future emails with that code match automatically, and brings across any other
+// unmatched emails with the same code or on the same thread.
+let emailAliases=[]; // [{ref_code,item_id}]
+async function loadEmailAliases(){
+  try{ emailAliases=await SB.get('email_ref_aliases?select=ref_code,item_id&order=ref_code')||[]; }
+  catch(e){ emailAliases=[]; } // migration not run yet
+}
+async function emailAssign(emailId,itemId){
+  if(!itemId) return;
+  const e=emailNew.find(x=>x.id===emailId), item=data.find(i=>i.id===itemId);
+  if(!item){ toast('Item not found','error'); return; }
+  const label=item.refCode||item.name;
+  try{
+    const r=await SB.req('POST','rpc/email_assign',{p_email_id:emailId,p_item_id:itemId,p_remember:true});
+    const bits=[`Assigned to ${label}`];
+    if(r?.moved) bits.push(`${r.moved} more brought across`);
+    if(r?.alias) bits.push(`future ${r.alias} emails will go here too`);
+    toast(bits.join(' · '),'success',r?.alias?7000:3500);
+  }catch(err){
+    if(!/email_assign|PGRST202|404/.test(err.message)){ toast('Could not assign: '+err.message,'error'); return; }
+    // Migration not run yet: assign just this email
+    try{
+      await SB.patch(`email_updates?id=eq.${emailId}`,{item_id:itemId,match_method:'manual'});
+      toast(`Assigned to ${label} (run the email-aliases SQL so future ${e?.ref_code||''} emails match too)`,'success',7000);
+    }catch(err2){ toast('Could not assign: '+err2.message,'error'); return; }
+  }
+  _emItemCache={}; await loadEmailAliases(); await loadEmails();
+}
+async function emailUnalias(code,itemId){
+  confirmAction(`Stop linking ${code}?`,`New emails with ${code} will show as unmatched again. Emails already on this item stay here.`,async()=>{
+    try{
+      await SB.delete(`email_ref_aliases?ref_code=eq.${encodeURIComponent(code)}`);
+      await loadEmailAliases(); toast(`${code} unlinked`);
+      const it=data.find(i=>i.id===itemId);
+      if(it&&currentItemId===itemId&&currentTab==='emails') renderEmailsTab(it,true);
+    }catch(e){ toast('Failed: '+e.message,'error'); }
+  });
+}
+function emailAliasLine(item){
+  const codes=emailAliases.filter(a=>a.item_id===item.id).map(a=>a.ref_code); if(!codes.length) return '';
+  return `<div class="em-hint" style="padding:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">Also receives emails for:
+    ${codes.map(c=>`<span class="em-ref">${esc(c)}${VIEW_ONLY?'':` <button class="btn btn-ghost btn-xs" style="padding:0 4px" title="Stop linking ${esc(c)} to this item" onclick="emailUnalias('${esc(c)}','${item.id}')">✕</button>`}</span>`).join('')}</div>`;
+}
+
 // Item modal tab: every email for this item (new + handled), newest thread activity last
 async function renderEmailsTab(item,fromCache){
   const body=$('detailBody'); const footer=$('detailFooter');
@@ -7533,11 +7598,11 @@ async function renderEmailsTab(item,fromCache){
   const list=_emItemCache[item.id];
   list.forEach(e=>{ if(e.status==='new'&&_emSel[e.id]===undefined) _emSel[e.id]=true; });
   if(!list.length){
-    body.innerHTML=`<div style="color:var(--text3);font-size:.875rem;padding:12px 0;line-height:1.6">No emails yet.<br>Any email whose subject includes <span class="em-ref">${esc(item.refCode||'the ref code')}</span> will show up here automatically.</div>`;
+    body.innerHTML=emailAliasLine(item)+`<div style="color:var(--text3);font-size:.875rem;padding:12px 0;line-height:1.6">No emails yet.<br>Any email whose subject includes <span class="em-ref">${esc(item.refCode||'the ref code')}</span> will show up here automatically.</div>`;
     return;
   }
   // keep emailNew rows in sync with the cache (selection state uses emailNew)
-  body.innerHTML=emailGroupHTML(item.id,list,{inTab:true});
+  body.innerHTML=emailAliasLine(item)+emailGroupHTML(item.id,list,{inTab:true});
 }
 
 let VIEW_ONLY=false;
@@ -7559,7 +7624,7 @@ async function bootApp(){
   loadAirmail();
   Promise.all([loadTodo(), loadReports()]).then(()=>updateNotifBadge());
   loadRequests();
-  loadEmails();
+  loadEmailAliases(); loadEmails();
   startAutoRefresh();
 }
 
