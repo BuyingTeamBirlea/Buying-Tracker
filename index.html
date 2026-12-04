@@ -1006,6 +1006,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
         <option value="ship_date">Ship Date</option>
         <option value="receipt_date">Receipt Date</option>
       </select>
+      <button class="btn btn-sm" id="logisticsExportBtn" onclick="exportLogisticsExcel()" title="Download the logistics tables (as currently filtered and sorted) to Excel" style="margin-left:auto">📗 Export to Excel</button>
     </div>
 
     <!-- SECTION 1: CONTAINER SHIPPING -->
@@ -5458,6 +5459,144 @@ function renderLogisticsPage(){
   // Update sub
   const sub=$('logisticsPageSub');
   if(sub) sub.textContent=`${containerItems.length} container · ${allAirmails.length} airmail`;
+
+  // Keep the exact rows shown (after search + sort) for Excel export
+  _logiExportRows={containerItems, allAirmails};
+}
+
+// ═══════════════════════════════════════
+// LOGISTICS → EXCEL EXPORT (ExcelJS, lazy-loaded from CDN on first use)
+// ═══════════════════════════════════════
+var _logiExportRows={containerItems:[], allAirmails:[]};
+let _excelJsPromise=null;
+function loadExcelJS(){
+  if(window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  if(_excelJsPromise) return _excelJsPromise;
+  _excelJsPromise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    s.onload=()=>window.ExcelJS?resolve(window.ExcelJS):reject(new Error('ExcelJS failed to load'));
+    s.onerror=()=>{ _excelJsPromise=null; reject(new Error('Could not load Excel library (check connection)')); };
+    document.head.appendChild(s);
+  });
+  return _excelJsPromise;
+}
+
+async function exportLogisticsExcel(){
+  const btn=$('logisticsExportBtn');
+  const oldLabel=btn?btn.textContent:'';
+  if(btn){ btn.disabled=true; btn.textContent='Exporting…'; }
+  try{
+    const ExcelJS=await loadExcelJS();
+    renderLogisticsPage(); // make sure rows reflect current search/sort
+    const {containerItems, allAirmails}=_logiExportRows;
+
+    const wb=new ExcelJS.Workbook();
+    wb.creator='Birlea Buying Tracker';
+    wb.created=new Date();
+
+    const today=todayISO();
+    const toDate=iso=>iso?new Date(iso+'T00:00:00Z'):null;   // UTC so Excel shows the right day
+    const daysTo=iso=>iso?diffDays(today,iso):null;
+    const C={ red:'FFDC2626', amber:'FFD97706', green:'FF16A34A', grey:'FF94A3B8', head:'FF1E293B', headFill:'FFF1F5F9', border:'FFE2E8F0' };
+
+    const buildSheet=(name,title,headers,widths,rows)=>{
+      const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:3}]});
+      // Title + subtitle
+      ws.mergeCells(1,1,1,headers.length);
+      ws.getCell(1,1).value=title;
+      ws.getCell(1,1).font={bold:true,size:14,color:{argb:C.head}};
+      ws.mergeCells(2,1,2,headers.length);
+      ws.getCell(2,1).value=`Exported ${new Date().toLocaleString('en-GB')} · ${rows.length} shipment${rows.length===1?'':'s'}`;
+      ws.getCell(2,1).font={italic:true,size:9,color:{argb:C.grey}};
+      // Header row
+      const hr=ws.getRow(3);
+      headers.forEach((h,i)=>{
+        const c=hr.getCell(i+1);
+        c.value=h.toUpperCase();
+        c.font={bold:true,size:9,color:{argb:'FF475569'}};
+        c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C.headFill}};
+        c.alignment={vertical:'middle'};
+        c.border={bottom:{style:'thin',color:{argb:'FFCBD5E1'}}};
+      });
+      hr.height=22;
+      widths.forEach((w,i)=>ws.getColumn(i+1).width=w);
+      // Data rows
+      rows.forEach(r=>{
+        const row=ws.addRow(r.values);
+        row.height=20;
+        row.eachCell({includeEmpty:true},(c,col)=>{
+          c.alignment={vertical:'middle'};
+          c.border={bottom:{style:'thin',color:{argb:C.border}}};
+          if(r.arrived) c.font={color:{argb:C.grey}};
+          if(c.value==null||c.value==='') c.value='—';
+        });
+        // Category: JFS bold red (matches app)
+        const cat=row.getCell(1);
+        if((r.values[0]||'').toLowerCase()==='jfs') cat.font={bold:true,color:{argb:r.arrived?C.grey:C.red}};
+        // Product name bold-ish
+        row.getCell(2).font={...(row.getCell(2).font||{}),bold:true};
+        // Dates
+        [6,7].forEach(ci=>{ const c=row.getCell(ci); if(c.value instanceof Date){ c.numFmt='dd/mm/yyyy'; c.alignment={horizontal:'left',vertical:'middle'}; } });
+        // Receipt date overdue → red
+        if(r.overdue&&!r.arrived) row.getCell(7).font={bold:true,color:{argb:C.red}};
+        // Days until arrival: numeric, shows "14d" / "+8d" (late) / "Today"
+        const d=row.getCell(8);
+        if(typeof d.value==='number'){
+          d.numFmt='0"d";"+"0"d";"Today"';
+          d.alignment={horizontal:'left',vertical:'middle'};
+          const v=d.value;
+          d.font={bold:true,color:{argb:r.arrived?C.grey:(v<0?C.red:v<=5?C.amber:C.green)}};
+        }
+        // Arrived flag
+        const a=row.getCell(9);
+        a.value=r.arrived?'✓':'';
+        a.alignment={horizontal:'center',vertical:'middle'};
+      });
+      ws.autoFilter={from:{row:3,column:1},to:{row:3,column:headers.length}};
+      ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
+      return ws;
+    };
+
+    // Sheet 1: Container shipping
+    buildSheet('Container Shipping','🚢 Container Shipping',
+      ['Category','Range / Product','Supplier','Container No','Transfer Order','Ship Date','Receipt Date','Days Until Arrival','Arrived'],
+      [20,42,24,16,18,13,13,18,10],
+      containerItems.map(i=>({
+        arrived:!!i.arrived,
+        overdue:!!(i.transferReceiptDate&&i.transferReceiptDate<today),
+        values:[i.category||'',i.name||'',i.supplier||'',i.containerNum||'',i.transferOrder||'',
+                toDate(i.shipDate),toDate(i.transferReceiptDate),daysTo(i.transferReceiptDate),'']
+      })));
+
+    // Sheet 2: Airmail / express
+    buildSheet('Airmail','✈️ Airmail / Express Shipments',
+      ['Category','Range / Product','Supplier','Courier','Tracking Number','Ship Date','Receipt Date','Days Until Arrival','Arrived'],
+      [20,42,24,14,24,13,13,18,10],
+      allAirmails.map(a=>({
+        arrived:!!a.arrived,
+        overdue:!!(a.receiptDate&&a.receiptDate<today),
+        values:[a.category||'',
+                a.name+(!a.isItemCard&&a.linkedName&&a.linkedName!=='—'?` → ${a.linkedName}`:''),
+                a.supplier||'',a.courier||'',a.trackingNumber||'',
+                toDate(a.sentDate),toDate(a.receiptDate),daysTo(a.receiptDate),'']
+      })));
+
+    const buf=await wb.xlsx.writeBuffer();
+    const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=`Logistics Tracker ${today}.xlsx`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    toast(`Exported ${containerItems.length} container · ${allAirmails.length} airmail ✓`);
+  }catch(e){
+    console.error('Logistics export failed',e);
+    toast('Export failed: '+e.message,'error');
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent=oldLabel; }
+  }
 }
 
 // ═══════════════════════════════════════
