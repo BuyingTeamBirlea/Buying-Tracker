@@ -174,12 +174,13 @@ select:focus{border-color:var(--accent)}
 .archive-banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:var(--radius-sm);padding:8px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--amber)}
 /* TABLE */
 .seg-wrap{position:relative}
-.seg-rail{position:absolute;top:0;right:calc(100% + 10px);display:flex;flex-direction:column;gap:6px;z-index:5}
-.seg-btn{writing-mode:vertical-rl;transform:rotate(180deg);width:34px;padding:12px 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text3);font:inherit;font-size:.72rem;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .15s;white-space:nowrap}
-.seg-btn:hover{border-color:var(--border2);color:var(--text2);background:var(--bg3)}
-.seg-btn.on{border-color:var(--accent);color:var(--accent);background:var(--bg3)}
-.seg-btn .seg-n{font-family:'DM Mono',monospace;font-weight:500;opacity:.75;margin-left:4px}
-@media(max-width:1847px){#pageMain .main{padding-left:68px}}
+.seg-rail{position:absolute;top:0;right:calc(100% + 10px);width:96px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.seg-btn{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:10px 6px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg2);color:var(--accent);font-family:inherit;font-size:.8rem;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:all .15s}
+.seg-btn:hover{background:var(--bg3);transform:translateY(-1px)}
+.seg-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg-btn.on:hover{background:var(--accent2);border-color:var(--accent2)}
+.seg-btn .seg-n{font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;opacity:.8}
+@media(max-width:1947px){#pageMain .main{padding-left:130px}}
 .table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 340px)}
 table{width:100%;border-collapse:collapse;min-width:1050px}
 thead th{background:var(--bg3);padding:10px 13px;text-align:left;font-size:.7rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;white-space:nowrap}
@@ -912,8 +913,8 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
   </div>
   <div class="seg-wrap">
   <div class="seg-rail" id="segRail">
-    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive customer items only (click again to show all)">Exclusive <span class="seg-n" id="segNExclusive"></span></button>
-    <button class="seg-btn" id="segBtnCustomers" onclick="setSegment('customers')" title="Show All Customers items only (click again to show all)">All Customers <span class="seg-n" id="segNCustomers"></span></button>
+    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive items only — click again to show all">Exclusive<span class="seg-n" id="segNExclusive"></span></button>
+    <button class="seg-btn" id="segBtnCustomers" onclick="setSegment('customers')" title="Show All Customers items only — click again to show all">All Customers<span class="seg-n" id="segNCustomers"></span></button>
   </div>
   <div class="table-wrap">
     <table>
@@ -1991,8 +1992,8 @@ function setSegment(seg){
 }
 function renderSegmentRail(){
   const ex=$('segBtnExclusive'), cu=$('segBtnCustomers'); if(!ex||!cu) return;
-  ex.classList.toggle('on',segmentFilter!=='customers');
-  cu.classList.toggle('on',segmentFilter!=='exclusive');
+  ex.classList.toggle('on',segmentFilter==='exclusive');
+  cu.classList.toggle('on',segmentFilter==='customers');
   const live=data.filter(i=>!i.archived&&i.stage!=='Loaded / Shipped'&&i.stage!=='QC');
   const nEx=live.filter(i=>isExclusiveCat(i.category)).length;
   $('segNExclusive').textContent=nEx;
