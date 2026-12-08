@@ -175,10 +175,9 @@ select:focus{border-color:var(--accent)}
 /* TABLE */
 .seg-wrap{position:relative}
 .seg-rail{display:flex;gap:6px;margin:0 0 10px}
-.seg-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg2);color:var(--accent);font-family:inherit;font-size:.74rem;font-weight:600;cursor:pointer;transition:all .15s}
-.seg-btn:hover{background:var(--bg3)}
-.seg-btn.on{background:var(--accent);color:#fff}
-.seg-btn.on:hover{background:var(--accent2);border-color:var(--accent2)}
+.seg-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text2);font-family:inherit;font-size:.74rem;font-weight:500;cursor:pointer;transition:all .15s}
+.seg-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--border2)}
+.seg-btn.on{background:var(--bg4);color:var(--text);border-color:var(--text3);font-weight:600}
 .seg-btn .seg-n{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;opacity:.8}
 .table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 340px)}
 table{width:100%;border-collapse:collapse;min-width:1050px}
@@ -879,8 +878,8 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
 <div id="pageMain" class="page active">
 <div class="main">
   <div class="seg-rail" id="segRail">
-    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive items only — click again to show all">Exclusive<span class="seg-n" id="segNExclusive"></span></button>
     <button class="seg-btn" id="segBtnCustomers" onclick="setSegment('customers')" title="Show All Customers items only — click again to show all">All Customers<span class="seg-n" id="segNCustomers"></span></button>
+    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive items only — click again to show all">Exclusive<span class="seg-n" id="segNExclusive"></span></button>
   </div>
   <div class="cards" id="summaryCards"></div>
   <div id="archiveBanner" class="archive-banner hidden">
