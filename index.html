@@ -173,6 +173,13 @@ select:focus{border-color:var(--accent)}
 /* ARCHIVE BANNER */
 .archive-banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:var(--radius-sm);padding:8px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--amber)}
 /* TABLE */
+.seg-wrap{position:relative}
+.seg-rail{position:absolute;top:0;right:calc(100% + 10px);display:flex;flex-direction:column;gap:6px;z-index:5}
+.seg-btn{writing-mode:vertical-rl;transform:rotate(180deg);width:34px;padding:12px 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text3);font:inherit;font-size:.72rem;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .15s;white-space:nowrap}
+.seg-btn:hover{border-color:var(--border2);color:var(--text2);background:var(--bg3)}
+.seg-btn.on{border-color:var(--accent);color:var(--accent);background:var(--bg3)}
+.seg-btn .seg-n{font-family:'DM Mono',monospace;font-weight:500;opacity:.75;margin-left:4px}
+@media(max-width:1847px){#pageMain .main{padding-left:68px}}
 .table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 340px)}
 table{width:100%;border-collapse:collapse;min-width:1050px}
 thead th{background:var(--bg3);padding:10px 13px;text-align:left;font-size:.7rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;white-space:nowrap}
@@ -903,6 +910,11 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
     <button class="btn btn-ghost" onclick="showPage('calendar')" id="calendarBtn">📅 Buying Calendar</button>
     <button class="btn btn-ghost btn-sm" id="archiveToggleBtn" onclick="toggleArchiveView()">📦 Archived</button>
   </div>
+  <div class="seg-wrap">
+  <div class="seg-rail" id="segRail">
+    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive customer items only (click again to show all)">Exclusive <span class="seg-n" id="segNExclusive"></span></button>
+    <button class="seg-btn" id="segBtnCustomers" onclick="setSegment('customers')" title="Show All Customers items only (click again to show all)">All Customers <span class="seg-n" id="segNCustomers"></span></button>
+  </div>
   <div class="table-wrap">
     <table>
       <thead>
@@ -918,6 +930,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
       <h3>No items found</h3>
       <p>Add an item or adjust your filters</p>
     </div>
+  </div>
   </div>
 </div>
 </div>
@@ -1960,6 +1973,31 @@ let data = [];           // items with embedded timeline/files
 let supplierList = [];
 let CFG = { green:3, amberLo:4, amberHi:6, red:7 };
 let activeCardFilter = '';
+// Customer segment sidebar: 'all' | 'exclusive' | 'customers'
+let segmentFilter = (()=>{ try{ return localStorage.getItem('bt_segment')||'all'; }catch(e){ return 'all'; } })();
+function isExclusiveCat(cat){ return (cat||'').toLowerCase().startsWith('exclusive'); }
+function inSegment(i){
+  if(segmentFilter==='exclusive') return isExclusiveCat(i.category);
+  if(segmentFilter==='customers') return !isExclusiveCat(i.category);
+  return true;
+}
+function setSegment(seg){
+  segmentFilter=(segmentFilter===seg)?'all':seg;   // click the active one again → back to all
+  try{ localStorage.setItem('bt_segment',segmentFilter); }catch(e){}
+  // Clear a category dropdown choice that no longer fits the segment
+  const cf=$('categoryFilter');
+  if(cf&&cf.value&&!inSegment({category:cf.value})) cf.value='';
+  render();
+}
+function renderSegmentRail(){
+  const ex=$('segBtnExclusive'), cu=$('segBtnCustomers'); if(!ex||!cu) return;
+  ex.classList.toggle('on',segmentFilter!=='customers');
+  cu.classList.toggle('on',segmentFilter!=='exclusive');
+  const live=data.filter(i=>!i.archived&&i.stage!=='Loaded / Shipped'&&i.stage!=='QC');
+  const nEx=live.filter(i=>isExclusiveCat(i.category)).length;
+  $('segNExclusive').textContent=nEx;
+  $('segNCustomers').textContent=live.length-nEx;
+}
 let showArchive = false;
 let currentItemId = null;
 let currentTab = 'timeline';
@@ -2253,7 +2291,7 @@ function populateCategorySelect(elId, val){
 // ═══════════════════════════════════════
 function getFiltered(){
   // Main tracker excludes Loaded/Shipped and QC — those live on their own pages
-  let items=data.filter(i=>(showArchive?i.archived:!i.archived) && (showArchive||(i.stage!=='Loaded / Shipped'&&i.stage!=='QC')));
+  let items=data.filter(i=>(showArchive?i.archived:!i.archived) && (showArchive||(i.stage!=='Loaded / Shipped'&&i.stage!=='QC')) && inSegment(i));
   const q=$('searchInput').value.trim().toLowerCase();
   const cat=$('categoryFilter').value;
   const stage=$('stageFilter').value;
@@ -2289,8 +2327,8 @@ function getFiltered(){
 function renderCards(){
   const filtered=showArchive?[]:getFiltered();
   // Count Loaded/Shipped from ALL non-archived data (they don't appear in filtered)
-  const loadedCount=data.filter(i=>!i.archived&&i.stage==='Loaded / Shipped').length;
-  const qcCount=data.filter(i=>!i.archived&&i.stage==='QC').length;
+  const loadedCount=data.filter(i=>!i.archived&&i.stage==='Loaded / Shipped'&&inSegment(i)).length;
+  const qcCount=data.filter(i=>!i.archived&&i.stage==='QC'&&inSegment(i)).length;
   const defs=[
     {label:'Total',                  color:'var(--accent)', f:()=>true},
     {label:'Awaiting Jake Approval', color:'var(--red)',    f:i=>i.stage==='Awaiting Jake Approval'},
@@ -2361,7 +2399,7 @@ $('tableBody').addEventListener('click',e=>{
   if(tr) openDetail(tr.dataset.id);
 });
 
-function render(){ renderCards(); renderTable(); }
+function render(){ renderSegmentRail(); renderCards(); renderTable(); }
 
 // ═══════════════════════════════════════
 // ARCHIVE
