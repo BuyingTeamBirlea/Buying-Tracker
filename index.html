@@ -174,7 +174,7 @@ select:focus{border-color:var(--accent)}
 .archive-banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:var(--radius-sm);padding:8px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--amber)}
 /* TABLE */
 .seg-wrap{position:relative}
-.seg-rail{display:flex;gap:6px;margin:-4px 0 8px}
+.seg-rail{display:flex;gap:6px;margin:0 0 10px}
 .seg-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg2);color:var(--accent);font-family:inherit;font-size:.74rem;font-weight:600;cursor:pointer;transition:all .15s}
 .seg-btn:hover{background:var(--bg3)}
 .seg-btn.on{background:var(--accent);color:#fff}
@@ -878,6 +878,10 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
 <div class="view-banner">👁 View-only access — you can see everything but changes are made by the buying team.</div>
 <div id="pageMain" class="page active">
 <div class="main">
+  <div class="seg-rail" id="segRail">
+    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive items only — click again to show all">Exclusive<span class="seg-n" id="segNExclusive"></span></button>
+    <button class="seg-btn" id="segBtnCustomers" onclick="setSegment('customers')" title="Show All Customers items only — click again to show all">All Customers<span class="seg-n" id="segNCustomers"></span></button>
+  </div>
   <div class="cards" id="summaryCards"></div>
   <div id="archiveBanner" class="archive-banner hidden">
     <span>📦 Showing archived items</span>
@@ -911,10 +915,6 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
     <button class="btn btn-ghost btn-sm" id="archiveToggleBtn" onclick="toggleArchiveView()">📦 Archived</button>
   </div>
   <div class="seg-wrap">
-  <div class="seg-rail" id="segRail">
-    <button class="seg-btn" id="segBtnExclusive" onclick="setSegment('exclusive')" title="Show Exclusive items only — click again to show all">Exclusive<span class="seg-n" id="segNExclusive"></span></button>
-    <button class="seg-btn" id="segBtnCustomers" onclick="setSegment('customers')" title="Show All Customers items only — click again to show all">All Customers<span class="seg-n" id="segNCustomers"></span></button>
-  </div>
   <div class="table-wrap">
     <table>
       <thead>
