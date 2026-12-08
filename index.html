@@ -174,13 +174,12 @@ select:focus{border-color:var(--accent)}
 .archive-banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:var(--radius-sm);padding:8px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--amber)}
 /* TABLE */
 .seg-wrap{position:relative}
-.seg-rail{position:absolute;top:0;right:calc(100% + 10px);width:96px;display:flex;flex-direction:column;gap:8px;z-index:5}
-.seg-btn{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:10px 6px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg2);color:var(--accent);font-family:inherit;font-size:.8rem;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:all .15s}
-.seg-btn:hover{background:var(--bg3);transform:translateY(-1px)}
-.seg-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg-rail{display:flex;gap:6px;margin:-4px 0 8px}
+.seg-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg2);color:var(--accent);font-family:inherit;font-size:.74rem;font-weight:600;cursor:pointer;transition:all .15s}
+.seg-btn:hover{background:var(--bg3)}
+.seg-btn.on{background:var(--accent);color:#fff}
 .seg-btn.on:hover{background:var(--accent2);border-color:var(--accent2)}
-.seg-btn .seg-n{font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;opacity:.8}
-@media(max-width:1947px){#pageMain .main{padding-left:130px}}
+.seg-btn .seg-n{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;opacity:.8}
 .table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 340px)}
 table{width:100%;border-collapse:collapse;min-width:1050px}
 thead th{background:var(--bg3);padding:10px 13px;text-align:left;font-size:.7rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;white-space:nowrap}
