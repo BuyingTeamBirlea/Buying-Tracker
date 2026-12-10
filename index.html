@@ -5707,7 +5707,9 @@ async function exportLogisticsExcel(){
           if(q.value!=null){ q.numFmt='"Qty "0'; q.alignment={horizontal:'left',vertical:'middle'}; }
         });
       });
-      ws.properties.outlineProperties={summaryBelow:false};
+      // Rows grouped one level deep (SKUs under their item). Don't set outlineProperties: ExcelJS writes it
+      // after pageSetUpPr, which Excel rejects as a corrupt file when fit-to-page is on.
+      if(rows.some(r=>(r.skus||[]).length)) ws.properties.outlineLevelRow=1;
       ws.autoFilter={from:{row:3,column:1},to:{row:3,column:headers.length}};
       ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
       return ws;
