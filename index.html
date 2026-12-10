@@ -5616,6 +5616,27 @@ async function exportLogisticsExcel(){
     const daysTo=iso=>iso?diffDays(today,iso):null;
     const C={ red:'FFDC2626', amber:'FFD97706', green:'FF16A34A', grey:'FF94A3B8', head:'FF1E293B', headFill:'FFF1F5F9', border:'FFE2E8F0' };
 
+    // SKUs for each item card (its Sample SKUs), with description + qty from the BC transfer order lines
+    const itemSkus=item=>[...new Set((item?.sampleSkus||[]).map(x=>(x||'').trim()).filter(Boolean))];
+    const allSkus=[...new Set([...containerItems.flatMap(itemSkus),
+      ...allAirmails.filter(a=>a.isItemCard).flatMap(a=>itemSkus(data.find(i=>i.id===a.id)))])];
+    const toLines={};   // sku → transfer order lines
+    for(let k=0;k<allSkus.length;k+=80){
+      const chunk=allSkus.slice(k,k+80).map(x=>`"${x.replace(/"/g,'')}"`).join(',');
+      try{
+        const rows=await SB.get(`transfer_orders?item_no=in.(${encodeURIComponent(chunk)})&select=item_no,description,quantity,document_no`);
+        (rows||[]).forEach(r=>(toLines[r.item_no]=toLines[r.item_no]||[]).push(r));
+      }catch(e){ console.warn('SKU lookup failed',e); }
+    }
+    const skuRowsFor=(item,transferOrder)=>itemSkus(item).map(sku=>{
+      const lines=toLines[sku]||[];
+      const mine=transferOrder?lines.filter(l=>l.document_no===transferOrder):[];
+      const use=mine.length?mine:lines;
+      const desc=(use.find(l=>l.description)||{}).description||'';
+      const qty=mine.length?mine.reduce((t,l)=>t+(+l.quantity||0),0):null;
+      return {sku,desc,qty};
+    });
+
     const buildSheet=(name,title,headers,widths,rows)=>{
       const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:3}]});
       // Title + subtitle
@@ -5623,7 +5644,8 @@ async function exportLogisticsExcel(){
       ws.getCell(1,1).value=title;
       ws.getCell(1,1).font={bold:true,size:14,color:{argb:C.head}};
       ws.mergeCells(2,1,2,headers.length);
-      ws.getCell(2,1).value=`Exported ${new Date().toLocaleString('en-GB')} · ${rows.length} shipment${rows.length===1?'':'s'}`;
+      const nSku=rows.reduce((t,r)=>t+(r.skus||[]).length,0);
+      ws.getCell(2,1).value=`Exported ${new Date().toLocaleString('en-GB')} · ${rows.length} shipment${rows.length===1?'':'s'}${nSku?` · ${nSku} SKU${nSku===1?'':'s'} listed beneath their item`:''}`;
       ws.getCell(2,1).font={italic:true,size:9,color:{argb:C.grey}};
       // Header row
       const hr=ws.getRow(3);
@@ -5668,7 +5690,24 @@ async function exportLogisticsExcel(){
         const a=row.getCell(9);
         a.value=r.arrived?'✓':'';
         a.alignment={horizontal:'center',vertical:'middle'};
+        // SKU rows beneath the item (grouped, so they collapse with the − / + in Excel's margin).
+        // Category + supplier are repeated faintly so filters keep the SKUs with their item.
+        (r.skus||[]).forEach((k,ix)=>{
+          const sr=ws.addRow([r.values[0]||'',`↳ ${k.sku}`,r.values[2]||'',k.desc||'',null,null,null,k.qty!=null?k.qty:null,null]);
+          sr.height=16; sr.outlineLevel=1;
+          ws.mergeCells(sr.number,4,sr.number,7);
+          const last=ix===r.skus.length-1;
+          sr.eachCell({includeEmpty:true},(c,col)=>{
+            c.alignment={vertical:'middle',indent:col===2?2:0};
+            c.font={size:9,color:{argb:(col===1||col===3)?'FFCBD5E1':(r.arrived?C.grey:'FF475569')}};
+            c.border=last?{bottom:{style:'thin',color:{argb:C.border}}}:{};
+          });
+          sr.getCell(2).font={name:'Consolas',size:9,color:{argb:r.arrived?C.grey:'FF0369A1'}};
+          const q=sr.getCell(8);
+          if(q.value!=null){ q.numFmt='"Qty "0'; q.alignment={horizontal:'left',vertical:'middle'}; }
+        });
       });
+      ws.properties.outlineProperties={summaryBelow:false};
       ws.autoFilter={from:{row:3,column:1},to:{row:3,column:headers.length}};
       ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
       return ws;
@@ -5679,6 +5718,7 @@ async function exportLogisticsExcel(){
       ['Category','Range / Product','Supplier','Container No','Transfer Order','Ship Date','Receipt Date','Days Until Arrival','Arrived'],
       [20,42,24,16,18,13,13,18,10],
       containerItems.map(i=>({
+        skus:skuRowsFor(i,i.transferOrder),
         arrived:!!i.arrived,
         overdue:!!(i.transferReceiptDate&&i.transferReceiptDate<today),
         values:[i.category||'',i.name||'',i.supplier||'',i.containerNum||'',i.transferOrder||'',
@@ -5690,6 +5730,7 @@ async function exportLogisticsExcel(){
       ['Category','Range / Product','Supplier','Courier','Tracking Number','Ship Date','Receipt Date','Days Until Arrival','Arrived'],
       [20,42,24,14,24,13,13,18,10],
       allAirmails.map(a=>({
+        skus:a.isItemCard?skuRowsFor(data.find(i=>i.id===a.id),data.find(i=>i.id===a.id)?.airmailTransferOrder||''):[],
         arrived:!!a.arrived,
         overdue:!!(a.receiptDate&&a.receiptDate<today),
         values:[a.category||'',
