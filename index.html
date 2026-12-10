@@ -776,6 +776,58 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
 .rq-file-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rq-decline{display:flex;gap:8px;margin-top:8px}
 .rq-decline input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:var(--radius-sm);font-family:inherit;font-size:.86rem;outline:none}
+/* 😊 emojis + reactions */
+.emo-btn{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:1.05rem;padding:0 10px;line-height:1}
+.emo-btn:hover{border-color:var(--accent)}
+.emo-pick{position:fixed;z-index:10000;width:316px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:8px;font-family:inherit}
+.emo-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px}
+.emo-tabs button{flex:1;background:none;border:none;border-radius:6px;cursor:pointer;font-size:1.05rem;padding:4px 0;opacity:.6}
+.emo-tabs button:hover{background:var(--bg3);opacity:1}
+.emo-tabs button.on{background:var(--bg3);opacity:1;box-shadow:inset 0 -2px 0 var(--accent)}
+.emo-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin:2px 4px 4px}
+.emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:200px;overflow-y:auto}
+.emo-grid button{background:none;border:none;border-radius:6px;cursor:pointer;font-size:1.3rem;line-height:1;padding:5px 0}
+.emo-grid button:hover{background:var(--bg3);transform:scale(1.15)}
+.msgs,.rq-msgs{padding-top:26px}
+.msg,.rq-msg{position:relative}
+.rx-bar{position:absolute;top:-25px;left:8px;display:none;gap:1px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:100px;padding:2px 5px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;z-index:3}
+.mine>.rx-bar{left:auto;right:8px}
+.msg:hover>.rx-bar,.rq-msg:hover>.rx-bar,.rx-bar:focus-within{display:flex}
+.rx-bar button{background:none;border:none;cursor:pointer;font-size:1.05rem;line-height:1;padding:3px 4px;border-radius:50%;transition:transform .1s;font-family:inherit;color:var(--text2)}
+.rx-bar button:hover{transform:scale(1.3);background:var(--bg3)}
+.rx-bar .rx-more{font-size:.95rem;border-radius:8px}
+.rx-bar .rx-more b{font-size:.7rem;vertical-align:top}
+.rx-bar .rx-act{font-size:.78rem;font-weight:600;border-radius:100px;padding:3px 8px;margin-left:3px;border-left:1px solid var(--border);color:#dc2626}
+.rx-bar .rx-act:hover{transform:none;background:rgba(239,68,68,.1)}
+.rx-row{display:flex;flex-wrap:wrap;gap:4px;white-space:normal}
+.rx-row:not(:empty){margin-top:6px}
+.rx-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:100px;padding:1px 8px;font-size:.88rem;cursor:pointer;line-height:1.5;font-family:inherit;color:var(--text)}
+.rx-chip b{font-size:.72rem;font-weight:600;color:var(--text2)}
+.rx-chip:hover{border-color:var(--accent)}
+.rx-chip.mine{background:rgba(79,110,247,.14);border-color:rgba(79,110,247,.55)}
+body.view-only .rx-bar,body.view-only .emo-btn{display:none!important}
+body.view-only .rx-chip{pointer-events:none}
+
+/* ═══ 10 Dec additions ═══ */
+.badge-ordered{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45);font-weight:600}
+body.light-mode .badge-ordered{background:rgba(4,120,87,.12);color:#047857;border-color:rgba(4,120,87,.5)}
+.tl-tag{user-select:none;-webkit-user-select:none}
+/* left edge of a request row: click to put the "new activity" flag back on (or take it off) */
+.rq-row td:first-child{position:relative}
+.rq-rib{position:absolute;left:0;top:0;bottom:0;width:14px;cursor:pointer;z-index:1}
+.rq-rib::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);opacity:0;transition:opacity .15s}
+.rq-row:hover .rq-rib::before{opacity:.3}
+.rq-rib:hover::before{opacity:1!important}
+.rq-row.unread .rq-rib::before{opacity:0}
+.rq-row.unread .rq-rib:hover::before{background:var(--text3)}
+body.view-only .rq-rib{display:none}
+/* request messages shown on the item timeline */
+.tentry.msg-entry{border-style:dashed;background:rgba(79,110,247,.05)}
+.tentry.msg-entry .entry-note-view b{font-weight:600;color:var(--accent2)}
+/* deadline suggestion on an email */
+.em-dline{display:inline-flex;max-width:100%;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:5px 8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:var(--radius-sm);font-size:.82rem;cursor:default}
+.em-dline .r{color:var(--text3);font-size:.76rem}
+.em-tag{font-size:.72rem;font-weight:700;letter-spacing:.02em;user-select:none}
 </style>
 </head>
 <body>
@@ -900,7 +952,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
       <option value="">All Statuses</option>
       <option>Quoting</option><option>Sampling</option><option>Awaiting Jake Approval</option>
       <option>Awaiting Spec Forms</option><option>Awaiting Response</option>
-      <option>To-Do</option><option>On Hold</option><option>Cancelled / Dropped</option>
+      <option>Ordered / Complete</option><option>To-Do</option><option>On Hold</option><option>Cancelled / Dropped</option>
     </select>
     <select id="sortSelect">
       <option value="days_inactive">Days inactive</option>
@@ -986,11 +1038,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
         <span class="search-icon">🔍</span>
         <input type="text" id="emailSearch" placeholder="Search ref, item, sender, subject…" oninput="renderEmailsPage()">
       </div>
-      <div class="rq-seg" id="emailStatusSeg">
-        <button data-v="new" class="on" onclick="setEmailView(this.dataset.v)">New</button>
-        <button data-v="handled" onclick="setEmailView(this.dataset.v)">Handled</button>
-      </div>
-      <span class="em-hint" style="margin-left:auto">Emails whose subject contains a tracker ref code (e.g. BIR-123456) land here automatically.</span>
+      <span class="em-hint" style="margin-left:auto">Emails whose subject contains a tracker ref code (e.g. BIR-123456) land here automatically. Once added to a timeline or dismissed they're deleted; anything older than 7 days is cleared.</span>
     </div>
     <div id="emailList"></div>
     <div id="emailEmpty" class="empty-state hidden"><h3>All caught up</h3><p>New supplier emails on tracked threads will appear here.</p></div>
@@ -1009,7 +1057,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
     <div class="logi-toolbar">
       <div class="search-wrap" style="max-width:280px">
         <span class="search-icon">🔍</span>
-        <input type="text" id="logisticsSearch" placeholder="Search name, supplier, ref code…" oninput="renderLogisticsPage()">
+        <input type="text" id="logisticsSearch" placeholder="Search name, supplier, ref code…" oninput="syncSearch('logisticsSearch');renderLogisticsPage()">
       </div>
       <select id="logisticsSort" onchange="renderLogisticsPage()" style="font-size:.82rem">
         <option value="days_arrival">Days Until Arrival</option>
@@ -1069,7 +1117,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
     <div class="logi-toolbar">
       <div class="search-wrap" style="max-width:280px">
         <span class="search-icon">🔍</span>
-        <input type="text" id="qcSearch" placeholder="Search name, supplier, ref code…" oninput="renderQCPage()">
+        <input type="text" id="qcSearch" placeholder="Search name, supplier, ref code…" oninput="syncSearch('qcSearch');renderQCPage()">
       </div>
       <select id="qcSort" onchange="renderQCPage()" style="font-size:.82rem">
         <option value="days_inspection">Days Until Inspection</option>
@@ -1219,6 +1267,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
       <button class="tab-btn" id="tabFiles" onclick="switchTab('files')">Files</button>
       <button class="tab-btn" id="tabImages" onclick="switchTab('images')">Media</button>
       <button class="tab-btn" id="tabEmails" onclick="switchTab('emails')">✉️ Emails</button>
+      <button class="tab-btn hidden" id="tabReqmsgs" onclick="switchTab('reqmsgs')" title="Messages with the requester on the linked request">💬 Messages</button>
       <button class="tab-btn hidden" id="tabAirmail" onclick="switchTab('airmail')">✈️ Airmail</button>
     </div>
     <div class="modal-body" id="detailBody"></div>
@@ -1255,7 +1304,7 @@ body.light-mode .rq-wait,body.light-mode .rq-act b.h{color:#dc2626}
         <div class="field"><label>Status</label><select id="add-stage">
           <option>Quoting</option><option>Sampling</option><option>Awaiting Jake Approval</option>
           <option>QC</option><option>Awaiting Spec Forms</option><option>Awaiting Response</option><option>Loaded / Shipped</option>
-          <option>To-Do</option><option>On Hold</option><option>Cancelled / Dropped</option>
+          <option>Ordered / Complete</option><option>To-Do</option><option>On Hold</option><option>Cancelled / Dropped</option>
         </select></div>
         <div class="field"><label>Date</label><input type="date" id="add-date"></div>
       </div>
@@ -1933,9 +1982,9 @@ const CATEGORIES = [
 ];
 const STAGES = [
   'Quoting','Sampling','Awaiting Jake Approval','QC','Awaiting Spec Forms',
-  'Awaiting Response','Loaded / Shipped','To-Do','On Hold','Cancelled / Dropped'
+  'Awaiting Response','Loaded / Shipped','Ordered / Complete','To-Do','On Hold','Cancelled / Dropped'
 ];
-const NO_INACTIVE = new Set(['Loaded / Shipped','On Hold','To-Do']); // no days-inactive / chase tracking
+const NO_INACTIVE = new Set(['Loaded / Shipped','Ordered / Complete','On Hold','To-Do']); // no days-inactive / chase tracking
 
 // ═══════════════════════════════════════
 // BC DATA OVERRIDES — known-bad records
@@ -1963,7 +2012,7 @@ const STAGE_CLS = {
   'Awaiting Jake Approval':'badge-awaiting-jake-red','QC':'badge-qc-green',
   'Awaiting Spec Forms':'badge-spec-forms',
   'Awaiting Response':'badge-awaiting-resp','Loaded / Shipped':'badge-loaded',
-  'To-Do':'badge-todo','On Hold':'badge-on-hold','Cancelled / Dropped':'badge-cancelled'
+  'Ordered / Complete':'badge-ordered','To-Do':'badge-todo','On Hold':'badge-on-hold','Cancelled / Dropped':'badge-cancelled'
 };
 
 // ═══════════════════════════════════════
@@ -2427,7 +2476,7 @@ function openDetail(id,startTab){
   $('detailOverlay').classList.remove('hidden');
   refreshDetailHeader(); switchTab(defaultTab,true);
 }
-function closeDetail(){ $('detailOverlay').classList.add('hidden'); currentItemId=null; }
+function closeDetail(){ $('detailOverlay').classList.add('hidden'); currentItemId=null; if(currentTab==='reqmsgs'){ $('detailBody').innerHTML=''; currentTab='timeline'; } }
 
 function refreshDetailHeader(){
   const item=data.find(i=>i.id===currentItemId); if(!item) return;
@@ -2440,13 +2489,15 @@ function refreshDetailHeader(){
 
 function switchTab(tab,force){
   if(!force) currentTab=tab;
-  ['logistics','qc','timeline','edit','notes','files','images','airmail','emails'].forEach(t=>{
+  ['logistics','qc','timeline','edit','notes','files','images','airmail','emails','reqmsgs'].forEach(t=>{
     const el=$('tab'+t[0].toUpperCase()+t.slice(1));
     if(el) el.classList.toggle('active',t===tab);
   });
   const item=data.find(i=>i.id===currentItemId); if(!item) return;
   const emTabEl=$('tabEmails');
   if(emTabEl){ const n=emailNewCount(item.id); emTabEl.textContent=n?`✉️ Emails (${n})`:'✉️ Emails'; emTabEl.classList.toggle('hidden',!_emailAvailable); }
+  updateReqMsgsTabBtn();
+  if(tab!=='reqmsgs'&&!reqOpenId&&$('rqBody')) $('rqBody').innerHTML='';
   // Logistics tab: visible for Loaded/Shipped items
   const logiTabEl=$('tabLogistics');
   if(logiTabEl) logiTabEl.classList.toggle('hidden', item.stage!=='Loaded / Shipped');
@@ -2467,6 +2518,7 @@ function switchTab(tab,force){
     else if(tab==='files')      renderFilesTab(item);
     else if(tab==='airmail')    renderAirmailTab(item);
     else if(tab==='emails')     renderEmailsTab(item);
+    else if(tab==='reqmsgs')    renderItemReqMsgsTab(item);
     else                        renderImagesTab(item);
   }catch(err){
     console.error('Tab render error ('+tab+'):', err);
@@ -2481,7 +2533,7 @@ let _tlScrollItemId=null; // item whose timeline has already been scrolled on op
 function renderTimeline(item){
   const _prevTl=document.querySelector('#detailBody .timeline-entries');
   const _prevScroll=(_prevTl&&_tlScrollItemId===item.id)?_prevTl.scrollTop:null;
-  let entries=[...(item.timeline||[])];
+  let entries=[...(item.timeline||[]),...itemReqMsgEntries(item)];
   const showYear=needsYear(entries);
   const newestFirst=tlOrder==='newest';
   // Sort by date, then by createdAt for same-day entries — preserves entry order within same day
@@ -2492,15 +2544,20 @@ function renderTimeline(item){
     const caCmp=(a.createdAt||'').localeCompare(b.createdAt||'');
     return newestFirst?-caCmp:caCmp;
   });
-  const topId=entries.length?entries[entries.length-1].id:null; // newest entry = last when oldest-first
+  const _real=entries.filter(e=>!e._msg);
+  const topId=_real.length?_real[_real.length-1].id:null; // newest entry = last when oldest-first
 
   const today=todayISO();
   const eHtml=!entries.length
     ?'<div style="color:var(--text3);font-size:.875rem;padding:8px 0">No entries yet.</div>'
     :entries.map(e=>{
+      if(e._msg) return `<div class="tentry msg-entry" id="te-${e.id}" title="From the linked request's messages — reply on the 💬 Messages tab" style="cursor:pointer" onclick="_itReqId='${e.reqId}';switchTab('reqmsgs')">
+        <div class="entry-date">${fmtEntryDate(e.date,showYear)}</div>
+        <div class="entry-note-view"><b class="tl-tag">Messages (${esc(e.who)}):</b> ${esc(e.text)}</div>
+        <div class="entry-btns"></div></div>`;
       const isFuture=e.date>today;
       const tag=userTag(e.createdBy);
-      const tagBadge=tag?`<span title="${e.createdBy?esc(e.createdBy):''}" style="font-size:.72rem;font-weight:700;letter-spacing:.02em;color:${tag.color};margin-left:6px">${tag.initials}</span>`:'';
+      const tagBadge=tag?`<span class="tl-tag" title="${e.createdBy?esc(e.createdBy):''}" style="font-size:.72rem;font-weight:700;letter-spacing:.02em;color:${tag.color};margin-left:6px">${tag.initials}</span>`:'';
       return `<div class="tentry${e.id===topId&&!isFuture?' newest-entry':''}${isFuture?' future-entry':''}" id="te-${e.id}" style="${isFuture?'border-color:var(--accent2);border-style:dashed;opacity:.85':''}">
         <div class="entry-date">
           ${fmtEntryDate(e.date,showYear)}
@@ -2564,6 +2621,17 @@ function renderTimeline(item){
     <button class="btn btn-ghost btn-sm" onclick="closeDetail()">Close</button>`;
 }
 
+// Messages on a linked request, shown in the timeline as "Messages (Kirk): …" (read-only, dated when sent)
+function itemReqMsgEntries(item){
+  if(typeof reqLinks==='undefined'||!reqLinks.length||!reqMsgsAll.length) return [];
+  const ids=new Set(reqLinks.filter(l=>l.item_id===item.id).map(l=>l.request_id)); if(!ids.size) return [];
+  return reqMsgsAll.filter(m=>ids.has(m.request_id)).map(m=>{
+    const d=new Date(m.created_at);
+    const date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const text=(m.body||'').replace(/\s+/g,' ').trim()||'📎 Sent file(s)';
+    return {id:'m-'+m.id,date,createdAt:m.created_at,_msg:true,reqId:m.request_id,who:reqName(m.author),text};
+  });
+}
 function toggleTlOrder(){ tlOrder=tlOrder==='oldest'?'newest':'oldest'; _tlScrollItemId=null; const item=data.find(i=>i.id===currentItemId); if(item) renderTimeline(item); }
 
 function startEditEntry(eid){
@@ -5239,7 +5307,7 @@ function openDeadlineModal(itemId,dlId){
   $('deadlineCompleteBtn').style.display=(d&&!d.done)?'':'none';
   $('deadlineOverlay').classList.remove('hidden');
 }
-function closeDeadlineModal(){ $('deadlineOverlay').classList.add('hidden'); _deadlineItemId=null; _deadlineId=null; }
+function closeDeadlineModal(){ $('deadlineOverlay').classList.add('hidden'); _deadlineItemId=null; _deadlineId=null; if(typeof _dlFromEmail!=='undefined') _dlFromEmail=null; }
 
 // Old single-deadline columns mirror the soonest open deadline, so older pages still show something sensible
 function legacyDeadlineFields(list){
@@ -5282,9 +5350,11 @@ async function saveDeadline(){
   const supplier=$('deadlineSupplierInput').value||'';
   const type=_deadlineType||'';
   if(!date){ toast('Pick a date for the deadline','error'); return; }
+  const fromEmail=_dlFromEmail;   // opened from an email's ⏱ suggestion
   closeDeadlineModal();
   if(dlId) await updateDeadline(item,dlId,{supplier,type,date,done:false,doneDate:null},'Deadline saved ✓');
   else await addDeadline(item,{supplier,type,date},'Deadline added ✓');
+  if(fromEmail) await emailDlDecided(fromEmail);
 }
 async function removeDeadline(){
   const item=data.find(i=>i.id===_deadlineItemId); if(!item) return;
@@ -5351,8 +5421,16 @@ let currentPage='main';
 let airmailData=[];
 let _airmailEditId=null;
 
+// One search across Main / Logistics / QC: whatever is typed carries over when you switch view
+function syncSearch(from){
+  const v=$(from)?.value||'';
+  ['searchInput','logisticsSearch','qcSearch'].forEach(id=>{ if(id!==from&&$(id)) $(id).value=v; });
+}
 function showPage(page){
+  if(currentPage==='main'&&(page==='logistics'||page==='qc')) syncSearch('searchInput');
+  const _back=currentPage==='logistics'?'logisticsSearch':currentPage==='qc'?'qcSearch':'';
   currentPage=page;
+  if(_back&&(page==='main'||page==='logistics'||page==='qc')){ syncSearch(_back); if(page==='main') render(); }
   $('pageMain').classList.toggle('active',page==='main');
   $('pageLogistics').classList.toggle('active',page==='logistics');
   $('pageQC').classList.toggle('active',page==='qc');
@@ -5958,7 +6036,7 @@ document.addEventListener('click',()=>{ $('menuDropdown').classList.remove('open
 // ═══════════════════════════════════════
 // EVENTS
 // ═══════════════════════════════════════
-$('searchInput').addEventListener('input',render);
+$('searchInput').addEventListener('input',()=>{ syncSearch('searchInput'); render(); });
 $('categoryFilter').addEventListener('change',()=>{ activeCardFilter=''; render(); });
 $('stageFilter').addEventListener('change',()=>{ activeCardFilter=''; render(); });
 $('sortSelect').addEventListener('change',render);
@@ -6015,6 +6093,7 @@ function startAutoRefresh(){
       const modalOpen = !$('detailOverlay').classList.contains('hidden') ||
                         !$('addOverlay').classList.contains('hidden')    ||
                         !$('dupOverlay').classList.contains('hidden');
+      if(!$('detailOverlay').classList.contains('hidden') && (currentTab==='reqmsgs'||currentTab==='timeline')){ loadRequests(true); return; } // new messages show on the card
       if(modalOpen) return;
 
       if(_isSilentRefreshing) return;
@@ -6562,6 +6641,15 @@ const reqTitleText=r=>{
   return t?`Ticket ${t} - ${r.title}`:r.title;
 };
 let reqOpenActions=[], _reqNotifs=[], _reqActs=[];
+let reqMsgsAll=[], reqLastMsgAt={};   // every request message (light columns) · request id → newest message time
+let _itReqId=null;                    // request whose chat is showing on the item card's 💬 Messages tab
+// The chat can be open in the request window or on an item card — these point at whichever is showing
+const reqChatId=()=>reqOpenId||(_itReqId&&currentItemId&&currentTab==='reqmsgs'?_itReqId:null);
+function reqChatRefresh(noFetch){
+  if(reqOpenId) return refreshReqModal(noFetch);
+  const it=data.find(i=>i.id===currentItemId);
+  if(it&&currentTab==='reqmsgs') return renderItemReqMsgsTab(it,noFetch);
+}
 // Status line under the "⚡ Action needed" message — the requester ticks it off on their page
 const reqIsBuyerMsg=(m,me)=>m.author===me||reqBuyers.some(b=>b.email===m.author);
 function deleteReqMsg(msgId){
@@ -6571,7 +6659,7 @@ function deleteReqMsg(msgId){
       if(act) await SB.patch(`request_actions?id=eq.${act.id}`,{status:'cancelled'});
       await SB.delete(`request_messages?id=eq.${msgId}`);
       if(act) await loadRequests();
-      await refreshReqModal(); toast('Message removed');
+      await reqChatRefresh(); toast('Message removed');
     }catch(e){ toast('Could not remove: '+e.message,'error'); }
   });
 }
@@ -6591,12 +6679,14 @@ async function loadRequests(silent=false){
       const ts=(await newestUpdatedAt('requests'))||'';
       if(ts===_lastKnownReqTs) return; // nothing changed
     }
-    const [rows,links,acts]=await Promise.all([
+    const [rows,links,acts,msgs]=await Promise.all([
       SB.get('requests?select=*&order=created_at.desc&limit=1000'),
       SB.get('request_items?select=request_id,item_id,created_at&order=created_at.asc'),
-      SB.get('request_actions?status=eq.open&select=*&order=created_at.desc').catch(()=>[])
+      SB.get('request_actions?status=eq.open&select=*&order=created_at.desc').catch(()=>[]),
+      SB.get('request_messages?select=id,request_id,author,body,created_at&order=created_at.asc&limit=5000').catch(()=>null)
     ]);
     reqData=rows||[]; reqLinks=links||[]; reqOpenActions=acts||[];
+    if(msgs){ reqMsgsAll=msgs; reqLastMsgAt={}; msgs.forEach(m=>{ reqLastMsgAt[m.request_id]=m.created_at; }); }
     _lastKnownReqTs=reqData.reduce((m,r)=>r.updated_at>m?r.updated_at:m,'');
     // Toast for anything new that arrived while the tracker was open
     if(_reqKnownIds){
@@ -6608,6 +6698,13 @@ async function loadRequests(silent=false){
     updateReqBadge();
     if(currentPage==='requests') renderRequestsPage();
     if(reqOpenId && silent) refreshReqModal();
+    // Item card open: keep its 💬 Messages tab and message lines on the timeline current
+    if(silent && currentItemId && !$('detailOverlay').classList.contains('hidden') && !reqOpenId){
+      const it=data.find(i=>i.id===currentItemId);
+      if(it&&currentTab==='reqmsgs') renderItemReqMsgsTab(it);
+      else if(it&&currentTab==='timeline'&&!($('entryNote')?.value)&&!document.querySelector('.tentry.editing')) renderTimeline(it);
+    }
+    if(currentItemId && !$('detailOverlay').classList.contains('hidden')) updateReqMsgsTabBtn();
   }catch(e){
     // Table missing (migration not run) or no access → hide the feature quietly
     if(/PGRST20[25]|does not exist|42P01|404/.test(e.message)){ _reqAvailable=false; $('reqPageBtn')?.classList.add('hidden'); }
@@ -6641,15 +6738,26 @@ function reqStatusBase(r,items){
   return `<span class="rq-pill rq-In-Progress">In Progress</span>`;
 }
 // Chase tracking: the item card's days-inactive when linked (worst card), else days since the buying team last actioned the ticket
+// Days are counted from whichever is newer: the linked cards' timeline entries or a message either way on the ticket
+function reqMsgDays(r){
+  const at=reqLastMsgAt[r.id]; if(!at) return null;
+  const d=new Date(at), local=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return Math.max(0,diffDays(local,todayISO()));
+}
 function reqLastActionedHTML(r,items){
   if(r.status==='Complete') return '<span style="color:var(--text3);font-size:.78rem">—</span>';
+  const md=reqMsgDays(r);
+  const msgTip=md==null?'':` · last message ${fmtEntryDate(reqLastMsgAt[r.id].slice(0,10),true)}`;
   if(items&&items.length){
     const tracked=items.filter(i=>!i.archived&&!NO_INACTIVE.has(i.stage));
     if(!tracked.length) return daysBadge(0,items[0].stage);
-    return daysBadge(Math.max(...tracked.map(daysInactive)),'');
+    const tl=Math.max(...tracked.map(daysInactive));
+    const n=md==null?tl:Math.min(tl,md);
+    return `<span title="Newest of the item card timeline (${tl}d)${msgTip}">${daysBadge(n,'')}</span>`;
   }
-  const n=reqDays(r.last_actioned_at||r.created_at);
-  return `<span title="Last actioned by buying ${fmtEntryDate((r.last_actioned_at||r.created_at).slice(0,10),true)}">${daysBadge(Math.max(0,n),'')}</span>`;
+  const base=Math.max(0,reqDays(r.last_actioned_at||r.created_at));
+  const n=md==null?base:Math.min(base,md);
+  return `<span title="Last actioned by buying ${fmtEntryDate((r.last_actioned_at||r.created_at).slice(0,10),true)}${msgTip}">${daysBadge(n,'')}</span>`;
 }
 
 function updateReqBadge(){
@@ -6714,7 +6822,7 @@ function renderRequestsPage(){
     const items=reqItemsFor(r.id);
     const open=REQ_OPEN.has(r.status);
     return `<tr class="rq-row${(r.status==='New'||r.buyer_unread)&&open?' unread':''}" onclick="openReqModal('${r.id}')">
-      <td><span class="rq-ref">${esc(reqDisplayRef(r,items))}</span></td>
+      <td><div class="rq-rib" title="${r.buyer_unread?'Mark as read':'Mark as unread — puts the new-activity flag back so you can come back to it'}" onclick="event.stopPropagation();toggleReqUnread('${r.id}')"></div><span class="rq-ref">${esc(reqDisplayRef(r,items))}</span></td>
       <td>${r.department?esc(r.department):'<span style="color:var(--text3)">—</span>'}</td>
       <td>${esc(reqName(r.requested_by))}</td>
       <td>${esc(reqTitleText(r))}<div style="font-size:.74rem;color:var(--text3)">${esc(r.request_type)}${r.customer?' · '+esc(r.customer):''}${r.buyer_unread&&r.status!=='New'?' · <span style="color:var(--accent)">● new activity</span>':''}</div></td>
@@ -6726,10 +6834,21 @@ function renderRequestsPage(){
   }).join('');
 }
 
+// Put the "new activity" flag back on a request (or take it off) — same as the left edge on the request page
+async function toggleReqUnread(id){
+  if(VIEW_ONLY) return;
+  const r=reqData.find(x=>x.id===id); if(!r) return;
+  const to=!r.buyer_unread; r.buyer_unread=to;
+  updateReqBadge(); renderRequestsPage();
+  try{ await SB.patch(`requests?id=eq.${id}`,{buyer_unread:to}); }
+  catch(e){ r.buyer_unread=!to; updateReqBadge(); renderRequestsPage(); toast('Could not update: '+e.message,'error'); }
+}
+
 // ── Ticket modal ──
 let _reqTab='details';
 function setReqTab(t){ _reqTab=t; refreshReqModal(true); }
 async function openReqModal(id){
+  if(currentTab==='reqmsgs'&&$('detailBody')) $('detailBody').innerHTML='';   // one message box on screen at a time
   reqOpenId=id; _reqDeclining=false; _reqTab='details';
   $('rqBody').innerHTML='<div style="color:var(--text3);font-size:.85rem">Loading…</div>';
   $('reqOverlay').classList.remove('hidden');
@@ -6740,7 +6859,10 @@ async function openReqModal(id){
   }
   await refreshReqModal();
 }
-function closeReqModal(){ reqOpenId=null; $('reqOverlay')?.classList.add('hidden'); }
+function closeReqModal(){
+  reqOpenId=null; $('reqOverlay')?.classList.add('hidden'); if($('rqBody')) $('rqBody').innerHTML='';
+  if(currentItemId&&currentTab==='reqmsgs'&&!$('detailOverlay').classList.contains('hidden')){ const it=data.find(i=>i.id===currentItemId); if(it) renderItemReqMsgsTab(it); }
+}
 
 // ── Link an existing item card to a request (for work that started before the ticket) ──
 let _rlReqId=null;
@@ -6840,12 +6962,14 @@ async function refreshReqModal(noFetch){
   if(!noFetch){
     try{
       let acts;
-      [_reqFiles,_reqMsgs,acts,_reqNotifs]=await Promise.all([
+      [_reqFiles,_reqMsgs,acts,_reqNotifs,emoReacts]=await Promise.all([
         SB.get(`request_files?request_id=eq.${id}&select=*&order=created_at.asc`),
         SB.get(`request_messages?request_id=eq.${id}&select=*&order=created_at.asc`),
         SB.get(`request_actions?request_id=eq.${id}&select=*&order=created_at.desc`).catch(()=>[]),
-        SB.get(`request_notifications?request_id=eq.${id}&select=*&order=created_at.desc`).catch(()=>[])
+        SB.get(`request_notifications?request_id=eq.${id}&select=*&order=created_at.desc`).catch(()=>[]),
+        emoLoad(id)
       ]);
+      emoReacts=emoReacts||[];
       _reqActs=acts||[];
       reqOpenActions=reqOpenActions.filter(a=>a.request_id!==id).concat(_reqActs.filter(a=>a.status==='open'));
     }catch(e){ toast('Could not load request: '+e.message,'error'); }
@@ -6923,22 +7047,7 @@ async function refreshReqModal(noFetch){
     ${cardSecs}
     ${!nAll?`<div style="font-size:.84rem;color:var(--text3)">No files or images yet. Anything sent with the request, shared in 💬 Messages or added to a linked item card shows here.</div>`:''}`;
   }else if(_reqTab==='messages'){
-    const oa=reqOpenAction(id);
-    html=`<div class="rq-sec" style="margin-bottom:0">
-      <div style="display:flex;gap:10px;justify-content:flex-end;font-size:.72rem;margin-bottom:10px"><span id="spStatus-request"></span><span id="spStatus-media"></span></div>
-      <div class="rq-msgs" id="rqMsgs" style="max-height:48vh">${_reqMsgs.length?_reqMsgs.map(m=>`<div class="rq-msg${m.author===me?' mine':''}${reqIsBuyerMsg(m,me)?' del':''}${(x=>x?(x.status==='done'?' action-done':' action-msg'):/^⚡ Action needed/.test(m.body||'')?' action-msg':'')(_reqActs.find(x=>x.message_id===m.id&&x.status!=='cancelled'))}">${reqIsBuyerMsg(m,me)?`<button class="rq-msg-x" title="Remove this message${_reqActs.some(a=>a.message_id===m.id&&a.status==='open')?' (also cancels the action)':''}" onclick="deleteReqMsg('${m.id}')">✕</button>`:''}${m.body?esc(m.body):''}${reqMsgFilesHTML(m)}${reqActStatusHTML(m)}<small>${m.author===me?'You':esc(reqName(m.author))} · ${fmtEntryDate(m.created_at.slice(0,10),false)} ${m.created_at.slice(11,16)}</small></div>`).join(''):`<div style="font-size:.84rem;color:var(--text3)">No messages. Anything you post here shows on ${rep}'s request page.</div>`}</div>
-      <div class="rq-reply" id="rqReplyBox">
-        <button class="rq-attach" title="Attach files (or paste / drag them in) — saved to SharePoint" onclick="$('rqMsgFiles').click()">📎</button>
-        <input type="file" id="rqMsgFiles" multiple class="hidden" onchange="reqMsgAdd(this.files);this.value=''">
-        <textarea id="rqMsgText" placeholder="Reply to ${rep}… (paste or drop files here · Ctrl+Enter to send)"></textarea>
-        <button class="btn" id="rqSendBtn" onclick="sendReqMsg('${id}')">Send</button></div>
-      <div class="rq-pend" id="rqPend">${reqPendChips()}</div>
-      ${open?`<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-        <div class="spacer" style="flex:1"></div>
-        <button class="btn btn-ghost btn-sm" onclick="openReqNotify()" title="Email ${rep} about an update">🔔 Notify ${rep}</button>
-        ${oa?'':`<button class="btn btn-ghost btn-sm" onclick="openReqAct()" title="Ask ${rep} to do something before this can progress">⚡ Request action</button>`}
-      </div>`:''}
-    </div>`;
+    html=reqChatHTML(r,me,'48vh');
   }else{
     const doneFiles=all.filter(([f])=>f.is_completion);
     html=`
@@ -6971,12 +7080,7 @@ async function refreshReqModal(noFetch){
     ${_reqNotifs.length?`<div class="rq-notes" style="margin-top:14px">${notifyHistoryHTML()}</div>`:''}`;
   }
   $('rqBody').innerHTML=html;
-  if(_reqTab==='messages'){
-    if(draft) $('rqMsgText').value=draft;
-    const m=$('rqMsgs'); if(m) m.scrollTop=m.scrollHeight;
-    if(focusId==='rqMsgText'){ const el=$('rqMsgText'); el.focus(); el.setSelectionRange(el.value.length,el.value.length); }
-  }
-  if(_reqTab==='messages'){ wireReqMsgBox(); refreshSpStatus('request'); refreshSpStatus('media'); }
+  if(_reqTab==='messages') reqChatAfterRender(draft,focusId);
   $('rqFooter').innerHTML=open?`
       ${r.status==='New'?`<button class="btn btn-ghost" onclick="setReqStatus('${id}','Acknowledged'${r.assigned_to?'':`,{assigned_to:'${esc(me)}'}`})" title="Lets the rep know you've seen it${r.assigned_to?'':' and assigns it to you'}">✓ Acknowledge${r.assigned_to?'':' & take it'}</button>`:''}
       <button class="btn btn-ghost" style="color:var(--red)" onclick="deleteRequest('${id}')" title="Permanently delete this request">🗑 Delete</button>
@@ -7038,7 +7142,7 @@ async function reqBlobUrl(f){
 function reqHydrateThumbs(){
   _reqFiles.forEach((f,i)=>{
     if(!f.storage_path||!reqIsImg(f)||f.size>8*1048576) return; // SharePoint-shared files use their own preview
-    reqBlobUrl(f).then(u=>{ const el=document.querySelector(`#rqBody .rq-thumb[data-i="${i}"],#rqBody .rq-msg-img[data-i="${i}"]`); if(el&&!el.querySelector('img')) el.insertAdjacentHTML('afterbegin',`<img src="${u}" alt="" onerror="this.remove()">`); }).catch(()=>{});
+    reqBlobUrl(f).then(u=>{ const el=document.querySelector(`#rqBody .rq-thumb[data-i="${i}"],#rqBody .rq-msg-img[data-i="${i}"],#detailBody .rq-msg-img[data-i="${i}"]`); if(el&&!el.querySelector('img')) el.insertAdjacentHTML('afterbegin',`<img src="${u}" alt="" onerror="this.remove()">`); }).catch(()=>{});
   });
 }
 async function openReqFile(i){
@@ -7160,7 +7264,7 @@ function wireReqMsgBox(){
       .map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],`Pasted image ${new Date().toTimeString().slice(0,8).replace(/:/g,'.')}${i?'-'+i:''}.png`,{type:f.type||'image/png'}));
     if(files.length){ e.preventDefault(); reqMsgAdd(files); }
   });
-  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)) sendReqMsg(reqOpenId); });
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)) sendReqMsg(reqChatId()); });
 }
 // Saves files to SharePoint (photos/MP4 → Media folder, others → Quotations) and links them to a message
 async function reqSaveFilesToSp(r,files,messageId){
@@ -7198,7 +7302,7 @@ async function sendReqMsg(id){
     const [m]=await SB.post('request_messages',{request_id:id,body:t});
     if(files.length){ const ok=await reqSaveFilesToSp(r,files,m.id); if(ok<files.length) toast(`${files.length-ok} file(s) didn't save`,'error'); }
     _reqPending=[]; if($('rqMsgText')) $('rqMsgText').value='';
-    await refreshReqModal();
+    await reqChatRefresh();
     toast(files.length?`Sent with ${files.length} file${files.length>1?'s':''} — use 🔔 Notify to email ${reqName(r.requested_by)}`:'Message sent');
   }catch(e){ toast('Message failed: '+e.message,'error'); }
   if(btn){ btn.disabled=false; btn.textContent='Send'; }
@@ -7213,6 +7317,174 @@ function reqMsgFilesHTML(m){
   }).join('')}</div>`;
 }
 
+// ═══════════════════════════════════════
+// 😊 EMOJIS — picker for the message box + Teams-style reactions on messages
+// Same block lives in index.html and request.html · table: request_message_reactions
+// ═══════════════════════════════════════
+const EMO_QUICK=['👍','❤️','😆','😮','😢','🙏'];
+const EMO_SETS=[
+  ['😊','Smileys',['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩','😘','😋','😛','😜','🤪','😝','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','😮‍💨','😌','😔','😪','😴','😷','🤒','🤯','🥳','😎','🤓','🧐','😕','😟','🙁','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','💀','🤡','👀']],
+  ['👍','Gestures',['👍','👎','👌','🤌','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','👇','☝️','✋','🤚','🖐️','👋','🤝','🙏','👏','🙌','👐','🤲','💪','✍️','🫡','🤷','🤦','🙋','🙇','💁','🙆','🙅']],
+  ['❤️','Hearts',['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝']],
+  ['🎉','Celebrate',['🎉','🎊','🥳','🎈','🎁','🏆','🥇','🥈','🥉','🏅','⭐','🌟','✨','💫','🔥','💯','🚀','👑','🍾','🥂','☕','🍰','🍕']],
+  ['📦','Work',['📦','🚚','🚢','✈️','🏭','🛏️','🛋️','🪑','🚪','🪞','🛒','🏷️','💷','💰','📈','📉','📊','🧾','📋','📝','✏️','📎','📌','📍','📁','📂','🗂️','📅','🗓️','⏰','⏳','📞','📧','💻','🖨️','🔍','🔧','🔨','📏','🧵','🎨','📸']],
+  ['✅','Symbols',['✅','☑️','✔️','❌','❎','⚠️','⛔','🚫','❗','❓','‼️','⁉️','💡','🔔','🔕','📣','💬','🗨️','💭','➕','➖','➡️','⬅️','⬆️','⬇️','🔄','🔁','🆕','🆗','🆙','🔴','🟠','🟡','🟢','🔵','🟣','⚫','⚪','⚡','🎯']]
+];
+let emoReacts=[];              // reactions on the open ticket's messages
+let _emoPickCb=null, _emoPickTab=0;
+const emoRecent=()=>{ try{ return JSON.parse(localStorage.getItem('emoRecent')||'[]'); }catch(e){ return []; } };
+function emoRemember(e){ try{ localStorage.setItem('emoRecent',JSON.stringify([e,...emoRecent().filter(x=>x!==e)].slice(0,16))); }catch(err){} }
+
+// ── The picker: one floating panel, opened next to whatever button was clicked ──
+function openEmoPicker(anchor,cb){
+  closeEmoPicker();
+  _emoPickCb=cb;
+  const el=document.createElement('div'); el.id='emoPick'; el.className='emo-pick';
+  el.addEventListener('mousedown',e=>e.stopPropagation());
+  el.addEventListener('click',e=>e.stopPropagation());
+  document.body.appendChild(el); emoPaintPicker();
+  const a=anchor.getBoundingClientRect(), w=el.offsetWidth, h=el.offsetHeight;
+  let top=a.top-h-6; if(top<8) top=Math.min(a.bottom+6,window.innerHeight-h-8);
+  let left=Math.min(Math.max(8,a.right-w),window.innerWidth-w-8);
+  el.style.top=Math.max(8,top)+'px'; el.style.left=left+'px';
+  setTimeout(()=>document.addEventListener('mousedown',closeEmoPicker,{once:true}),0);
+}
+function emoPaintPicker(){
+  const el=$('emoPick'); if(!el) return;
+  const rec=emoRecent();
+  const tabs=[...(rec.length?[['🕘','Recent',rec]]:[]),...EMO_SETS];
+  if(_emoPickTab>=tabs.length) _emoPickTab=0;
+  const [,label,list]=tabs[_emoPickTab];
+  el.innerHTML=`<div class="emo-tabs">${tabs.map(([ic,lb],i)=>`<button class="${i===_emoPickTab?'on':''}" title="${lb}" onclick="_emoPickTab=${i};emoPaintPicker()">${ic}</button>`).join('')}</div>`+
+    `<div class="emo-lbl">${label}</div><div class="emo-grid">${list.map(e=>`<button onclick="emoPick('${e}')">${e}</button>`).join('')}</div>`;
+}
+function emoPick(e){ const cb=_emoPickCb; emoRemember(e); closeEmoPicker(); if(cb) cb(e); }
+function closeEmoPicker(){ $('emoPick')?.remove(); _emoPickCb=null; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('emoPick')){ e.stopPropagation(); closeEmoPicker(); } },true);
+
+// ── Message box: drop the emoji in where the cursor is ──
+function emoInsert(taId,e){
+  const ta=$(taId); if(!ta) return;
+  const s=ta.selectionStart??ta.value.length, en=ta.selectionEnd??s;
+  ta.value=ta.value.slice(0,s)+e+ta.value.slice(en);
+  ta.focus(); const p=s+e.length; ta.setSelectionRange(p,p);
+}
+const emoBtnHTML=taId=>`<button class="emo-btn" type="button" title="Add an emoji" onclick="openEmoPicker(this,e=>emoInsert('${taId}',e))">😊</button>`;
+
+// ── Reactions ──
+// Hover bar on a message: quick reactions, ☺+ for the full set, plus any extra buttons (e.g. ⚡ make it an action)
+function emoBarHTML(m,extra){
+  if(!m||m._initial||String(m.id).startsWith('_')) return '';
+  return `<div class="rx-bar" onclick="event.stopPropagation()">${EMO_QUICK.map(e=>`<button title="React with ${e}" onclick="emoToggle('${m.id}','${e}')">${e}</button>`).join('')}<button class="rx-more" title="More reactions" onclick="openEmoPicker(this,e=>emoToggle('${m.id}',e))">☺<b>+</b></button>${extra||''}</div>`;
+}
+// Chips under a message: 👍 2 — highlighted if you reacted, hover for who
+function emoRxHTML(m){
+  if(!m||m._initial||String(m.id).startsWith('_')) return '';
+  const me=EMO.me(), rs=emoReacts.filter(x=>x.message_id===m.id), order=[];
+  rs.forEach(x=>{ if(!order.includes(x.emoji)) order.push(x.emoji); });
+  return `<div class="rx-row" id="rx-${m.id}">${order.map(e=>{
+    const who=rs.filter(x=>x.emoji===e), mine=who.some(x=>x.author===me);
+    const names=who.map(x=>x.author===me?'You':EMO.name(x.author)).join(', ');
+    return `<button class="rx-chip${mine?' mine':''}" title="${esc(names)}${mine?' · click to remove yours':''}" onclick="event.stopPropagation();emoToggle('${m.id}','${e}')">${e}<b>${who.length}</b></button>`;
+  }).join('')}</div>`;
+}
+function emoPaint(msgId){ const el=$('rx-'+msgId); if(el) el.outerHTML=emoRxHTML({id:msgId}); }
+async function emoToggle(msgId,e){
+  const me=EMO.me(), reqId=EMO.reqId(); if(!me||!reqId) return;
+  const mine=emoReacts.find(x=>x.message_id===msgId&&x.emoji===e&&x.author===me);
+  if(mine){
+    if(String(mine.id).startsWith('tmp')) return;   // still saving
+    emoReacts=emoReacts.filter(x=>x!==mine); emoPaint(msgId);
+    try{ await EMO.del(`request_message_reactions?id=eq.${mine.id}`); }
+    catch(err){ emoReacts.push(mine); emoPaint(msgId); toast('Could not remove reaction: '+err.message,'error'); }
+  }else{
+    const tmp={id:'tmp'+Date.now(),message_id:msgId,request_id:reqId,emoji:e,author:me,created_at:new Date().toISOString()};
+    emoReacts.push(tmp); emoPaint(msgId); emoRemember(e);
+    try{ const [row]=await EMO.post('request_message_reactions',{message_id:msgId,request_id:reqId,emoji:e}); if(row) Object.assign(tmp,row); }
+    catch(err){ emoReacts=emoReacts.filter(x=>x!==tmp); emoPaint(msgId); toast('Could not react: '+err.message,'error'); }
+  }
+}
+const emoLoad=reqId=>SB.get(`request_message_reactions?request_id=eq.${reqId}&select=*&order=created_at.asc`).catch(()=>[]);
+const EMO={me:()=>(getStoredSession()?.user?.email||'').toLowerCase(),name:e=>reqName(e),reqId:()=>reqChatId(),post:(p,b)=>SB.post(p,b),del:p=>SB.delete(p)};
+
+
+// ── The request chat (messages + reply box) — used in the request window and on the item card ──
+function reqChatHTML(r,me,maxH){
+  const id=r.id, rep=esc(reqName(r.requested_by)), open=REQ_OPEN.has(r.status), oa=reqOpenAction(id);
+  return `<div class="rq-sec" style="margin-bottom:0">
+      <div style="display:flex;gap:10px;justify-content:flex-end;font-size:.72rem;margin-bottom:10px"><span id="spStatus-request"></span><span id="spStatus-media"></span></div>
+      <div class="rq-msgs" id="rqMsgs" style="max-height:${maxH}">${_reqMsgs.length?_reqMsgs.map(m=>`<div class="rq-msg${m.author===me?' mine':''}${reqIsBuyerMsg(m,me)?' del':''}${(x=>x?(x.status==='done'?' action-done':' action-msg'):/^⚡ Action needed/.test(m.body||'')?' action-msg':'')(_reqActs.find(x=>x.message_id===m.id&&x.status!=='cancelled'))}">${emoBarHTML(m)}${reqIsBuyerMsg(m,me)?`<button class="rq-msg-x" title="Remove this message${_reqActs.some(a=>a.message_id===m.id&&a.status==='open')?' (also cancels the action)':''}" onclick="deleteReqMsg('${m.id}')">✕</button>`:''}${m.body?esc(m.body):''}${reqMsgFilesHTML(m)}${reqActStatusHTML(m)}${emoRxHTML(m)}<small>${m.author===me?'You':esc(reqName(m.author))} · ${fmtEntryDate(m.created_at.slice(0,10),false)} ${m.created_at.slice(11,16)}</small></div>`).join(''):`<div style="font-size:.84rem;color:var(--text3)">No messages. Anything you post here shows on ${rep}'s request page.</div>`}</div>
+      <div class="rq-reply" id="rqReplyBox">
+        <button class="rq-attach" title="Attach files (or paste / drag them in) — saved to SharePoint" onclick="$('rqMsgFiles').click()">📎</button>
+        <input type="file" id="rqMsgFiles" multiple class="hidden" onchange="reqMsgAdd(this.files);this.value=''">
+        ${emoBtnHTML('rqMsgText')}
+        <textarea id="rqMsgText" placeholder="Reply to ${rep}… (paste or drop files here · Ctrl+Enter to send)"></textarea>
+        <button class="btn" id="rqSendBtn" onclick="sendReqMsg('${id}')">Send</button></div>
+      <div class="rq-pend" id="rqPend">${reqPendChips()}</div>
+      ${open?`<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <div class="spacer" style="flex:1"></div>
+        <button class="btn btn-ghost btn-sm" onclick="openReqNotify()" title="Email ${rep} about an update">🔔 Notify ${rep}</button>
+        ${oa?'':`<button class="btn btn-ghost btn-sm" onclick="openReqAct()" title="Ask ${rep} to do something before this can progress">⚡ Request action</button>`}
+      </div>`:''}
+    </div>`;
+}
+function reqChatAfterRender(draft,focusId){
+  if(draft&&$('rqMsgText')) $('rqMsgText').value=draft;
+  const m=$('rqMsgs'); if(m) m.scrollTop=m.scrollHeight;
+  if(focusId==='rqMsgText'){ const el=$('rqMsgText'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } }
+  wireReqMsgBox(); refreshSpStatus('request'); refreshSpStatus('media');
+  reqHydrateThumbs();
+}
+
+// ── Item card: 💬 Messages tab — the linked request's chat, so you can reply from the card ──
+const itemReqs=itemId=>reqLinks.filter(l=>l.item_id===itemId).map(l=>reqData.find(r=>r.id===l.request_id)).filter(Boolean);
+function updateReqMsgsTabBtn(){
+  const el=$('tabReqmsgs'); if(!el) return;
+  const reqs=currentItemId?itemReqs(currentItemId):[];
+  el.classList.toggle('hidden',!reqs.length);
+  if(!reqs.length) return;
+  const n=reqMsgsAll.filter(m=>reqs.some(r=>r.id===m.request_id)).length;
+  const unread=reqs.some(r=>r.buyer_unread);
+  el.innerHTML=`💬 Messages${n?` (${n})`:''}${unread?' <span style="color:var(--accent)">●</span>':''}`;
+}
+async function renderItemReqMsgsTab(item,noFetch){
+  const body=$('detailBody'), footer=$('detailFooter');
+  const reqs=itemReqs(item.id);
+  if(!reqs.length){ body.innerHTML='<div style="color:var(--text3);font-size:.875rem;padding:12px 0">This item card isn\'t linked to a request.</div>'; if(footer) footer.innerHTML=''; return; }
+  if(!reqs.some(r=>r.id===_itReqId)) _itReqId=reqs[0].id;
+  const id=_itReqId, r=reqs.find(x=>x.id===id);
+  const draft=$('rqMsgText')?.value||''; const focusId=document.activeElement?.id;
+  if(!noFetch){
+    if(!$('rqMsgs')) body.innerHTML='<div class="em-hint" style="padding:16px 0">Loading messages…</div>';
+    try{
+      let acts;
+      [_reqFiles,_reqMsgs,acts,emoReacts]=await Promise.all([
+        SB.get(`request_files?request_id=eq.${id}&select=*&order=created_at.asc`),
+        SB.get(`request_messages?request_id=eq.${id}&select=*&order=created_at.asc`),
+        SB.get(`request_actions?request_id=eq.${id}&select=*&order=created_at.desc`).catch(()=>[]),
+        emoLoad(id)
+      ]);
+      _reqActs=acts||[]; emoReacts=emoReacts||[];
+      reqOpenActions=reqOpenActions.filter(a=>a.request_id!==id).concat(_reqActs.filter(a=>a.status==='open'));
+    }catch(e){ body.innerHTML=`<div style="padding:20px;color:var(--red);font-size:.875rem">⚠ Could not load messages: ${esc(e.message)}</div>`; return; }
+    if(currentItemId!==item.id||currentTab!=='reqmsgs'||_itReqId!==id||reqOpenId) return;
+  }
+  if(r.buyer_unread&&!VIEW_ONLY){
+    r.buyer_unread=false; updateReqBadge(); if(currentPage==='requests') renderRequestsPage(); updateReqMsgsTabBtn();
+    SB.patch(`requests?id=eq.${id}`,{buyer_unread:false}).catch(()=>{});
+  }
+  const me=(getStoredSession()?.user?.email||'').toLowerCase();
+  if($('rqBody')) $('rqBody').innerHTML='';   // the request window is closed — keep one message box on screen
+  const pick=reqs.length>1?`<select onchange="_itReqId=this.value;renderItemReqMsgsTab(data.find(i=>i.id===currentItemId))" style="font-size:.8rem;padding:4px 26px 4px 8px">${reqs.map(x=>`<option value="${x.id}"${x.id===id?' selected':''}>${esc(x.ref)} · ${esc(reqTitleText(x))}</option>`).join('')}</select>`
+    :`<span class="rq-ref">${esc(r.ref)}</span><span style="font-size:.84rem">${esc(reqTitleText(r))}</span>`;
+  body.innerHTML=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">${pick}
+      <span style="font-size:.78rem;color:var(--text3)">with ${esc(reqName(r.requested_by))}${r.department?' · '+esc(r.department):''}</span>
+      <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="openReqModal('${id}')">Open request ↗</button></div>
+    ${reqChatHTML(r,me,'46vh')}`;
+  if(footer) footer.innerHTML=`<div class="spacer"></div><button class="btn btn-ghost btn-sm" onclick="closeDetail()">Close</button>`;
+  reqChatAfterRender(draft,focusId);
+}
+
 // ── 🔔 Email the requester an update ──
 const NOTIFY_LABEL={message:'New message',timeline:'Timeline update',file:'New file uploaded',action:'Action needed'};
 function notifyHistoryHTML(){
@@ -7221,7 +7493,7 @@ function notifyHistoryHTML(){
     `<span>📧 ${esc(NOTIFY_LABEL[n.type]||n.type)} · ${fmtEntryDate(n.created_at.slice(0,10),true)} ${n.created_at.slice(11,16)} · by ${esc(reqName(n.sent_by))}${n.status==='not_configured'?' · <span style="color:var(--red)">not sent — email not set up yet</span>':''}</span>`).join('');
 }
 function openReqNotify(){
-  const r=reqData.find(x=>x.id===reqOpenId); if(!r) return;
+  const r=reqData.find(x=>x.id===reqChatId()); if(!r) return;
   $('rnfTitle').textContent=`🔔 Email ${reqName(r.requested_by)} an update`;
   $('rnfSub').textContent=`Sent from your Outlook to ${r.requested_by}, with a link straight to ${reqDisplayRef(r,reqItemsFor(r.id))}.`;
   $('rnfNote').value=''; document.querySelector('input[name="rnfType"][value="message"]').checked=true;
@@ -7231,12 +7503,12 @@ function openReqNotify(){
 }
 function closeReqNotify(){ $('reqNotifyOverlay')?.classList.add('hidden'); }
 async function sendReqNotify(){
-  const id=reqOpenId; const r=reqData.find(x=>x.id===id); if(!r) return;
+  const id=reqChatId(); const r=reqData.find(x=>x.id===id); if(!r) return;
   const type=document.querySelector('input[name="rnfType"]:checked')?.value||'message';
   const btn=$('rnfSendBtn'); btn.disabled=true; btn.textContent='Sending…';
   try{
     const [n]=await SB.post('request_notifications',{request_id:id,type,note:$('rnfNote').value.trim()});
-    closeReqNotify(); await refreshReqModal();
+    closeReqNotify(); await reqChatRefresh();
     if(n&&n.status==='not_configured') toast('Saved, but email isn\'t set up yet — finish the Power Automate steps','error');
     else toast(`📧 ${NOTIFY_LABEL[type]} emailed to ${reqName(r.requested_by)}`);
   }catch(e){ btn.disabled=false; btn.textContent='📧 Send email'; toast('Email failed: '+e.message,'error'); }
@@ -7247,7 +7519,7 @@ let _raPending=[];
 function raChips(){ return _raPending.map((f,i)=>`<span>${fileIconByName(f.name)} ${esc(f.name)} <button onclick="_raPending.splice(${i},1);$('raPend').innerHTML=raChips()">✕</button></span>`).join(''); }
 function raAdd(list){ [...list].forEach(f=>{ if(f.size>50*1048576){ toast(f.name+' is over 50 MB','error'); return; } _raPending.push(f); }); $('raPend').innerHTML=raChips(); }
 function openReqAct(){
-  const r=reqData.find(x=>x.id===reqOpenId); if(!r) return;
+  const r=reqData.find(x=>x.id===reqChatId()); if(!r) return;
   if(reqOpenAction(r.id)){ toast(`There's already an open action — cancel it first`,'error'); return; }
   _raPending=[]; $('raPend').innerHTML=''; $('raIns').value='';
   $('raSub').textContent=`For ${reqName(r.requested_by)} on ${reqDisplayRef(r,reqItemsFor(r.id))} · ${reqTitleText(r)}`;
@@ -7258,7 +7530,7 @@ function openReqAct(){
 }
 function closeReqAct(){ $('reqActOverlay')?.classList.add('hidden'); }
 async function saveReqAct(){
-  const id=reqOpenId; const r=reqData.find(x=>x.id===id); if(!r) return;
+  const id=reqChatId(); const r=reqData.find(x=>x.id===id); if(!r) return;
   const ins=$('raIns').value.trim(); if(!ins){ toast('Say what they need to do','error'); return; }
   const due=null, files=[..._raPending];
   if(!(await reqSpReady(files))) return;
@@ -7268,18 +7540,18 @@ async function saveReqAct(){
     const [m]=await SB.post('request_messages',{request_id:id,body:`⚡ Action needed: ${ins}${due?`\nDue by ${fmtEntryDate(due,true)}`:''}`});
     if(files.length) await reqSaveFilesToSp(r,files,m.id);
     await SB.post('request_actions',{request_id:id,instruction:ins,due_date:due,message_id:m.id});
-    closeReqAct(); await loadRequests(); await refreshReqModal();
+    closeReqAct(); await loadRequests(); await reqChatRefresh();
     toast(`⚡ Action sent — ${reqName(r.requested_by)} has been emailed`);
   }catch(e){ btn.disabled=false; btn.textContent='⚡ Send action'; toast('Could not send action: '+e.message,'error'); }
 }
 function cancelReqAct(actionId){
   confirmAction('Cancel this action?','It disappears from the requester\'s page. No email is sent.',async()=>{
-    try{ await SB.patch(`request_actions?id=eq.${actionId}`,{status:'cancelled'}); await loadRequests(); await refreshReqModal(); toast('Action cancelled'); }
+    try{ await SB.patch(`request_actions?id=eq.${actionId}`,{status:'cancelled'}); await loadRequests(); await reqChatRefresh(); toast('Action cancelled'); }
     catch(e){ toast('Failed: '+e.message,'error'); }
   });
 }
 async function markReqActDone(actionId){
-  try{ await SB.req('POST','rpc/complete_request_action',{p_action:actionId,p_note:'Marked done by the buying team'}); await loadRequests(); await refreshReqModal(); toast('Marked done'); }
+  try{ await SB.req('POST','rpc/complete_request_action',{p_action:actionId,p_note:'Marked done by the buying team'}); await loadRequests(); await reqChatRefresh(); toast('Marked done'); }
   catch(e){ toast('Failed: '+e.message,'error'); }
 }
 
@@ -7370,7 +7642,7 @@ function startBCBackgroundSync(){
 // builds a short preview and links it to the item. Lists only ever load previews (egress);
 // full bodies are fetched on demand when you expand or summarise.
 // ═══════════════════════════════════════
-const EMAIL_LIST_COLS='id,item_id,ref_code,status,direction,subject,from_name,from_email,to_emails,received_at,preview,conversation_id,has_attachments,match_method,processed_at,processed_by,suggested_summary,suggestion_dismissed';
+const EMAIL_LIST_COLS='id,item_id,ref_code,status,direction,subject,from_name,from_email,to_emails,received_at,preview,conversation_id,has_attachments,match_method,processed_at,processed_by,suggested_summary,suggestion_dismissed,suggested_deadline,deadline_decided';
 let emailNew=[], emailHandled=null, _emailAvailable=true, _lastKnownEmailTs=null, _emailTick=0, _emailKnownIds=null;
 let _emailView='new', emailSugg=[];
 const _emSel={}, _emBodies={}, _emOpen=new Set(), _emComp={};
@@ -7383,8 +7655,13 @@ async function loadEmails(silent=false){
       const ts=(await newestUpdatedAt('email_updates'))||'';
       if(ts===_lastKnownEmailTs) return; // nothing changed
     }
-    const rows=await SB.get(`email_updates?select=${EMAIL_LIST_COLS},updated_at&status=eq.new&order=received_at.asc&limit=1000`);
+    const rows=await SB.get(`email_updates?select=${EMAIL_LIST_COLS},updated_at&or=(status.eq.new,and(suggested_deadline.not.is.null,deadline_decided.is.false))&order=received_at.asc&limit=1000`);
     emailNew=rows||[];
+    // On a timeline already and its deadline suggestion no longer applies → nothing left to do, delete it
+    if(data.length){
+      const spent=emailNew.filter(e=>e.status!=='new'&&!emailDlAction(e)).map(e=>e.id);
+      if(spent.length){ emailNew=emailNew.filter(e=>!spent.includes(e.id)); if(!VIEW_ONLY) SB.delete(`email_updates?id=in.(${spent.join(',')})`).catch(()=>{}); }
+    }
     _lastKnownEmailTs=(await newestUpdatedAt('email_updates'))||'';
     if(_emailKnownIds){
       const fresh=emailNew.filter(e=>!_emailKnownIds.has(e.id)&&e.direction==='in');
@@ -7504,12 +7781,14 @@ function emailGroupHTML(key,emails,opts={}){
       <div style="flex:1;min-width:0"><div class="em-gtitle">${unmatched?'❔ ':''}${title}</div><div class="em-gsub">${sub}</div></div>
       ${accAll}
       ${canAct&&unmatched?`<button class="btn btn-ghost btn-sm" onclick="emailSetStatus(emailSelectedIds('${key}'),'dismissed')" title="Dismiss all unmatched emails">Dismiss all</button>`:''}
+      ${item&&!VIEW_ONLY?`<button class="btn btn-ghost btn-sm" onclick="openDeadlineModal('${item.id}')" title="Add a deadline to this item card">⏱ Add deadline</button>`:''}
       ${item?`<button class="btn btn-ghost btn-sm" onclick="openDetail('${item.id}','timeline')" title="Open the item card on its timeline">Timeline</button>`:''}
     </div>`;
   } else if(canAct){
     head=`<div class="em-ghead">
       <div class="em-gsub" style="flex:1">${newOnes.length} new · ${emails.length-newOnes.length} handled</div>
       ${accAll}
+      <button class="btn btn-ghost btn-sm" onclick="openDeadlineModal('${key}')" title="Add a deadline to this item card">⏱ Add deadline</button>
       <button class="btn btn-ghost btn-sm" onclick="switchTab('timeline')">Timeline</button>
     </div>`;
   }
@@ -7521,8 +7800,10 @@ function emailGroupHTML(key,emails,opts={}){
 function emailRowHTML(e,o){
   const isNew=e.status==='new';
   const open=_emOpen.has(e.id);
-  const who=e.direction==='out'?`↗ You → ${esc(e.to_emails||'')}`:`↙ ${esc(e.from_name||'')}${e.from_email?` &lt;${esc(e.from_email)}&gt;`:''}`;
+  const _me=(getStoredSession()?.user?.email||'').toLowerCase(), _fe=(e.from_email||'').toLowerCase();
+  const who=e.direction==='out'?`↗ ${!_fe||_fe===_me?'You':esc(reqName(_fe))} → ${esc(e.to_emails||'')}`:`↙ ${esc(e.from_name||'')}${e.from_email?` &lt;${esc(e.from_email)}&gt;`:''}`;
   const status=isNew?'':`<span class="em-status">${e.status==='processed'?'✓ On timeline':'Dismissed'}</span>`;
+  const dlPending=!o.unmatched&&!!emailDlAction(e);
   let acts='';
   if(o.canAct && isNew){
     if(o.unmatched){
@@ -7533,11 +7814,9 @@ function emailRowHTML(e,o){
     }else{
       acts=`<button class="btn btn-ghost btn-xs" onclick="emailDismissOne('${e.id}')" title="Dismiss — already on the timeline or not needed">✕ Dismiss</button>`;
     }
-  } else if(o.canAct && !isNew){
-    acts=`<button class="btn btn-ghost btn-xs" onclick="emailSetStatus(['${e.id}'],'new')" title="Move back to New">↺</button>`;
   }
   const body=open?`<div class="em-body">${_emBodies[e.id]===undefined?'Loading…':esc(_emBodies[e.id]||'(no text — the body may have been archived after 90 days)')}</div>`:'';
-  return `<div class="em-row${isNew?'':' done'}">
+  return `<div class="em-row${isNew||dlPending?'':' done'}">
     ${isNew&&o.canAct&&!o.unmatched?`<input type="checkbox" ${_emSel[e.id]!==false?'checked':''} onchange="_emSel['${e.id}']=this.checked;emailRerender()" title="Include in summary / timeline update">`:'<span style="width:13px"></span>'}
     <div class="em-main" onclick="emailToggle('${e.id}')">
       <div class="em-line1"><span class="em-subj">${e.has_attachments?'📎 ':''}${esc(e.subject||'(no subject)')}</span>${status}<span class="em-when" title="${esc(new Date(e.received_at).toLocaleString())}">${emailWhen(e.received_at)}</span></div>
@@ -7545,6 +7824,7 @@ function emailRowHTML(e,o){
       ${open?'':`<div class="em-prev">${esc(e.preview||'')}</div>`}
       ${body}
       ${isNew&&!o.unmatched?emailSuggLine(e,o.canAct):''}
+      ${dlPending?emailDlLine(e,o.canAct):''}
     </div>
     <div class="em-acts">${acts}</div>
   </div>`;
@@ -7573,7 +7853,7 @@ function emailRerender(){
 }
 
 function emailSelectedIds(key){
-  const pool=emailNew.filter(e=>(e.item_id||'unmatched')===key);
+  const pool=emailNew.filter(e=>(e.item_id||'unmatched')===key&&e.status==='new');
   return pool.filter(e=>_emSel[e.id]!==false).map(e=>e.id);
 }
 
@@ -7614,7 +7894,10 @@ async function emailSaveTimeline(gid,key){
 // Shared: write a ✉️ timeline entry, mark the emails done, and close the suggestion if there was one
 async function emailCommitTimeline(item,text,date,ids,suggestionId){
   const note=text.replace(/^\s*✉️?\s*/,'');
-  const s=getStoredSession(); const by=s?.user?.email||'';
+  const s=getStoredSession(); const me=s?.user?.email||'';
+  // One of the team sent every selected email → log it as theirs (initials on the timeline)
+  const senders=[...new Set(emailNew.filter(e=>ids.includes(e.id)).map(e=>emailAuthor(e,'')))];
+  const by=senders.length===1&&senders[0]?senders[0]:me;
   const id=newId(), now=new Date().toISOString();
   try{
     const res=await SB.post('timeline_entries',{id,item_id:item.id,date,note,created_by:by});
@@ -7622,8 +7905,8 @@ async function emailCommitTimeline(item,text,date,ids,suggestionId){
     item.timeline=item.timeline||[];
     item.timeline.push({id,date,note,createdBy:by,createdAt:now});
     await SB.patch(`items?id=eq.${item.id}`,{updated_at:now});
-    if(ids.length) await SB.patch(`email_updates?id=in.(${ids.join(',')})&status=eq.new`,{status:'processed',processed_at:now,processed_by:by,timeline_entry_id:id});
-    if(suggestionId) await SB.patch(`email_suggestions?id=eq.${suggestionId}`,{status:'accepted',decided_at:now,decided_by:by,timeline_entry_id:id});
+    if(suggestionId) await SB.patch(`email_suggestions?id=eq.${suggestionId}`,{status:'accepted',decided_at:now,decided_by:me,timeline_entry_id:id}).catch(()=>{});
+    if(ids.length) await emailFinish(ids,{timelineId:id,by:me});
     toast(`Added to ${item.refCode||item.name} timeline`);
     render(); if(currentItemId===item.id) refreshDetailHeader();
     return true;
@@ -7641,7 +7924,8 @@ function emailSuggLine(e,canAct){
     if(e.suggestion_dismissed||!canAct) return '';
     return `<div class="em-sline muted" onclick="event.stopPropagation()">✨ <span class="em-hint">Suggestion on the next hourly run</span> <button class="btn btn-ghost btn-xs" onclick="emailEditOne('${e.id}')" title="Write the timeline line yourself">✎ Write</button></div>`;
   }
-  return `<div class="em-sline" onclick="event.stopPropagation()">✨ <span class="em-stxt">${esc(e.suggested_summary)}</span>${canAct?`
+  const tg=userTag(emailAuthor(e,''));
+  return `<div class="em-sline" onclick="event.stopPropagation()">✨ <span class="em-stxt">${esc(e.suggested_summary)}</span>${tg?`<span class="em-tag" style="color:${tg.color}" title="Logged as ${esc(emailAuthor(e,''))}">${tg.initials}</span>`:''}${canAct?`
     <button class="btn btn-xs" onclick="emailAcceptOne('${e.id}')" title="Add to timeline, dated ${fmtShort(emailLocalDate(e.received_at))}">✓</button>
     <button class="btn btn-ghost btn-xs" onclick="emailEditOne('${e.id}')" title="Edit before adding">✎</button>
     `:''}</div>`;
@@ -7653,15 +7937,16 @@ function emailEditOne(id){
 }
 // One timeline entry per email, each dated the day that email arrived
 async function emailCommitEach(item,list){
-  const s=getStoredSession(); const by=s?.user?.email||''; let done=0;
+  const s=getStoredSession(); const me=s?.user?.email||''; let done=0;
   try{
     for(const {e,text} of list){
       const note=text.replace(/^\s*✉️?\s*/,'');
+      const by=emailAuthor(e,me);   // Beth / Michael / Syrus sent it → their initials
       const id=newId(), date=emailLocalDate(e.received_at), now=new Date().toISOString();
       const res=await SB.post('timeline_entries',{id,item_id:item.id,date,note,created_by:by});
       if(!res||(Array.isArray(res)&&!res.length)){ toast('Entry blocked by database','error'); break; }
       item.timeline=item.timeline||[]; item.timeline.push({id,date,note,createdBy:by,createdAt:now});
-      await SB.patch(`email_updates?id=eq.${e.id}&status=eq.new`,{status:'processed',processed_at:now,processed_by:by,timeline_entry_id:id,suggested_summary:text});
+      await emailFinish([e.id],{timelineId:id,by:me});
       done++;
     }
     if(done){ await SB.patch(`items?id=eq.${item.id}`,{updated_at:new Date().toISOString()});
@@ -7686,11 +7971,80 @@ async function emailAcceptAll(key){
   await emailCommitEach(item,list);
   await loadEmails();
 }
+// Team member who sent the email (their address), else the fallback — used for the timeline initials
+function emailAuthor(e,fallback){
+  const f=(e?.from_email||'').toLowerCase();
+  return USER_TAGS[f]?f:fallback;
+}
+async function emailDelete(ids){
+  ids=(ids||[]).filter(Boolean); if(!ids.length) return;
+  await SB.delete(`email_updates?id=in.(${ids.join(',')})`);
+  emailNew=emailNew.filter(e=>!ids.includes(e.id));
+  Object.keys(_emItemCache).forEach(k=>{ _emItemCache[k]=_emItemCache[k].filter(e=>!ids.includes(e.id)); });
+}
+// Email is on the timeline → delete it from Supabase, unless its ⏱ deadline suggestion still needs a decision
+async function emailFinish(ids,{timelineId,by}={}){
+  const keep=ids.filter(id=>{ const e=emailNew.find(x=>x.id===id); return e&&emailDlAction(e); });
+  const del=ids.filter(id=>!keep.includes(id));
+  if(keep.length) await SB.patch(`email_updates?id=in.(${keep.join(',')})&status=eq.new`,{status:'processed',processed_at:new Date().toISOString(),processed_by:by||'',timeline_entry_id:timelineId||null});
+  if(del.length) await emailDelete(del);
+}
+
+// ── ⏱ Deadline suggestions (from the hourly email run) ──
+// suggested_deadline = {kind:'add'|'done', type:'Quote'|'Sample'|'QC'|'', date, reason}
+function emailDlAction(e){
+  const s=e&&e.suggested_deadline; if(!s||e.deadline_decided||!e.item_id) return null;
+  const item=data.find(i=>i.id===e.item_id); if(!item) return null;
+  const same=s.type?openDeadlines(item).find(d=>(d.type||'')===s.type):null;
+  if(s.kind==='done') return same?{kind:'done',item,dl:same,s}:null;
+  if(!s.date) return null;
+  if(same&&same.date===s.date) return null;          // already set
+  return same?{kind:'move',item,dl:same,s}:{kind:'add',item,s};
+}
+function emailDlLine(e,canAct){
+  const a=emailDlAction(e); if(!a) return '';
+  const t=a.s.type?esc(a.s.type)+' ':'';
+  const txt=a.kind==='done'?`Mark ${t}deadline (${fmtShort(a.dl.date)}) as done`
+    :a.kind==='move'?`Move ${t}deadline ${fmtShort(a.dl.date)} → <b>${fmtShort(a.s.date)}</b>`
+    :`Add ${t}deadline · <b>${fmtShort(a.s.date)}</b>`;
+  return `<div class="em-dline" onclick="event.stopPropagation()">⏱ <span>${txt}</span>${a.s.reason?`<span class="r">— ${esc(a.s.reason)}</span>`:''}${canAct?`
+    <button class="btn btn-xs" onclick="emailDlAccept('${e.id}')" title="${a.kind==='done'?'Mark it complete':'Save this deadline on the item card'}">✓</button>
+    ${a.kind!=='done'?`<button class="btn btn-ghost btn-xs" onclick="emailDlEdit('${e.id}')" title="Change before saving">✎</button>`:''}
+    <button class="btn btn-ghost btn-xs" onclick="emailDlDecided('${e.id}',true)" title="Not needed">✕</button>`:''}</div>`;
+}
+async function emailDlAccept(id){
+  const e=emailNew.find(x=>x.id===id); const a=emailDlAction(e); if(!a) return;
+  if(a.kind==='done') await completeDeadlineFor(a.item,a.dl.id);
+  else if(a.kind==='move') await updateDeadline(a.item,a.dl.id,{date:a.s.date},'Deadline moved ✓');
+  else{
+    const sup=(a.item.supplierArr||[]).length===1?a.item.supplierArr[0]:'';
+    await addDeadline(a.item,{supplier:sup,type:a.s.type||'',date:a.s.date},'Deadline added ✓');
+  }
+  await emailDlDecided(id);
+}
+let _dlFromEmail=null;
+function emailDlEdit(id){
+  const e=emailNew.find(x=>x.id===id); const a=emailDlAction(e); if(!a) return;
+  openDeadlineModal(a.item.id,a.kind==='move'?a.dl.id:null);
+  if(a.s.date) $('deadlineDateInput').value=a.s.date;
+  if(a.kind==='add'){ _deadlineType=''; setDeadlineType(a.s.type||''); }
+  _dlFromEmail=id;
+}
+// Deadline decided (saved or not needed): delete the email if its timeline line is already done
+async function emailDlDecided(id,skipped){
+  const e=emailNew.find(x=>x.id===id); if(!e) return;
+  try{
+    if(e.status!=='new') await emailDelete([id]);
+    else{ await SB.patch(`email_updates?id=eq.${id}`,{deadline_decided:true}); e.deadline_decided=true; }
+    if(skipped) toast('Deadline suggestion dismissed');
+  }catch(err){ toast('Failed: '+err.message,'error'); }
+  await loadEmails();
+}
+
 // Dismiss = already handled (e.g. updated manually during the day): leaves New, nothing added to the timeline
 async function emailDismissOne(id){
-  const s=getStoredSession();
   try{
-    await SB.patch(`email_updates?id=eq.${id}`,{status:'dismissed',suggestion_dismissed:true,processed_at:new Date().toISOString(),processed_by:s?.user?.email||''});
+    await emailDelete([id]);
     _emEditing.delete(id);
     toast('Dismissed — nothing added to the timeline'); await loadEmails();
   }catch(e){ toast('Failed: '+e.message,'error'); }
@@ -7705,7 +8059,8 @@ async function emailSetStatus(ids,status){
       ?{status:'new',processed_at:null,processed_by:null,suggestion_dismissed:false}
       :{status,suggestion_dismissed:true,processed_at:new Date().toISOString(),processed_by:by};
     try{
-      await SB.patch(`email_updates?id=in.(${ids.join(',')})`,patch);
+      if(status==='new') await SB.patch(`email_updates?id=in.(${ids.join(',')})`,patch);
+      else await emailDelete(ids);   // dismissed emails aren't kept
       ids.forEach(id=>_emEditing.delete(id));
       toast(status==='new'?`Moved back to New`:`${ids.length} email${ids.length>1?'s':''} dismissed`);
       emailHandled=null; await loadEmails();
@@ -7801,7 +8156,9 @@ async function bootApp(){
   loadAirmail();
   Promise.all([loadTodo(), loadReports()]).then(()=>updateNotifBadge());
   loadRequests();
-  loadEmailAliases(); loadEmails();
+  loadEmailAliases();
+  // Only emails from the last 7 days that still need adding are kept
+  (VIEW_ONLY?Promise.resolve():SB.req('POST','rpc/email_cleanup',{p_days:7}).catch(()=>{})).then(()=>loadEmails());
   startAutoRefresh();
 }
 

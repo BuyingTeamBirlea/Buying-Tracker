@@ -158,6 +158,8 @@ body.light-mode .st-In-Progress{color:#7e22ce}body.light-mode .st-Complete{color
 .stg-resp{background:rgba(236,72,153,.14);color:#f472b6;border-color:rgba(236,72,153,.35)}
 .stg-loaded{background:rgba(148,163,184,.14);color:#94a3b8;border-color:rgba(148,163,184,.3)}
 .stg-hold{background:rgba(100,116,139,.12);color:#7f8ea3;border-color:rgba(100,116,139,.25)}
+.stg-ordered{background:rgba(16,185,129,.16);color:#34d399;border-color:rgba(16,185,129,.45)}
+body.light-mode .stg-ordered{color:#047857}
 body.light-mode .stg-quoting{color:#c2410c}body.light-mode .stg-sampling{color:#7e22ce}
 body.light-mode .stg-jake,body.light-mode .stg-cancelled{color:#b91c1c}body.light-mode .stg-qc{color:#15803d}
 body.light-mode .stg-spec{color:#0369a1}body.light-mode .stg-resp{color:#be185d}
@@ -198,7 +200,7 @@ body.light-mode .dl-over{color:#b91c1c}body.light-mode .dl-done{color:#3730a3}
 .tl-row.future{border-style:dashed;opacity:.85}
 .tl-date{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--text3);padding-top:1px}
 .tl-note{white-space:pre-wrap;word-break:break-word}
-.tl-by{font-size:.72rem;font-weight:700;letter-spacing:.02em;margin-left:6px}
+.tl-by{font-size:.72rem;font-weight:700;letter-spacing:.02em;margin-left:6px;user-select:none;-webkit-user-select:none}
 .file-group{margin-bottom:16px}
 .f-row{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;font-size:.88rem;margin-top:6px;cursor:pointer}
 .f-row:hover{border-color:var(--accent)}
@@ -898,10 +900,10 @@ function renderList(){
 // ═══ PROGRESS ═══
 // Same statuses and colours as the Buying Tracker
 const STAGE_CLASS={'Quoting':'stg-quoting','Sampling':'stg-sampling','Awaiting Jake Approval':'stg-jake','QC':'stg-qc',
-  'Awaiting Spec Forms':'stg-spec','Awaiting Response':'stg-resp','Loaded / Shipped':'stg-loaded','To-Do':'stg-hold','On Hold':'stg-hold','Cancelled / Dropped':'stg-cancelled'};
+  'Awaiting Spec Forms':'stg-spec','Awaiting Response':'stg-resp','Loaded / Shipped':'stg-loaded','To-Do':'stg-hold','On Hold':'stg-hold','Cancelled / Dropped':'stg-cancelled','Ordered / Complete':'stg-ordered'};
 // Days since the last timeline entry — same rule and default thresholds as the tracker
 // (0–3 green, 4–6 amber, 7+ red; no tracking for Loaded / Shipped, On Hold, To-Do)
-const NO_INACTIVE=new Set(['Loaded / Shipped','On Hold','To-Do']);
+const NO_INACTIVE=new Set(['Loaded / Shipped','Ordered / Complete','On Hold','To-Do']);
 const DAYS_CFG={green:3,amberHi:6};
 function daysInactive(p){
   if(NO_INACTIVE.has(p.stage)||!p.last_activity) return null;
