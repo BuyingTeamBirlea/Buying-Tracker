@@ -828,6 +828,61 @@ body.view-only .rq-rib{display:none}
 .em-dline{display:inline-flex;max-width:100%;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:5px 8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:var(--radius-sm);font-size:.82rem;cursor:default}
 .em-dline .r{color:var(--text3);font-size:.76rem}
 .em-tag{font-size:.72rem;font-weight:700;letter-spacing:.02em;user-select:none}
+
+/* ═══ WALKTHROUGH (⋯ menu › Tracker walkthrough) ═══ */
+body.tour-on{--tw:380px;padding-right:var(--tw)}
+body.tour-on .overlay,body.tour-on .img-overlay,body.tour-on .vid-overlay,body.tour-on .login-screen,body.tour-on .loading-screen{right:var(--tw)}
+body.tour-on .img-preview-wrap img{max-width:calc(90vw - var(--tw))}
+body.tour-on .todo-panel{right:var(--tw)}
+body.tour-on .todo-panel:not(.open){visibility:hidden}
+body.tour-on .toast-wrap{right:calc(var(--tw) + 20px)}
+body.tour-rx .rq-msgs>.rq-msg:first-child>.rx-bar{display:flex}
+#tourLayer{position:fixed;inset:0 var(--tw) 0 0;overflow:hidden;pointer-events:none;z-index:10040}
+#tourHole{position:absolute;border-radius:10px;box-shadow:0 0 0 4000px rgba(5,7,12,.5);transition:left .18s,top .18s,width .18s,height .18s}
+body.light-mode #tourHole{box-shadow:0 0 0 4000px rgba(17,24,39,.32)}
+.tour-box{position:absolute;border:2px solid #f59e0b;border-radius:8px;opacity:.75}
+.tour-pin{position:absolute;width:22px;height:22px;border-radius:50%;background:#f59e0b;color:#1a1204;font:700 12px/22px 'DM Sans',sans-serif;text-align:center;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.5)}
+.tour-box.hot{opacity:1;background:rgba(245,158,11,.16);box-shadow:0 0 0 3px rgba(245,158,11,.4)}
+.tour-pin.hot{transform:scale(1.25)}
+#tourPanel{position:fixed;top:0;right:0;bottom:0;width:var(--tw);background:var(--bg2);border-left:1px solid var(--border2);z-index:10050;display:flex;flex-direction:column;color:var(--text);font-size:14px}
+#tourPanel button{font-family:inherit}
+.tour-top{padding:12px 16px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.tour-top-row{display:flex;align-items:center;gap:8px}
+.tour-top-row b{flex:1;font-size:.95rem;font-weight:600}
+.tour-demo{margin-top:8px;font-size:.8rem;line-height:1.45;color:var(--text2)}
+.tour-bar{height:4px;border-radius:4px;background:var(--bg4);margin-top:10px;overflow:hidden}
+.tour-bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.tour-body{flex:1;overflow-y:auto;padding:16px}
+.tour-ch{font-size:.8rem;font-weight:600;color:var(--accent2);margin-bottom:4px}
+body.light-mode .tour-ch{color:var(--accent)}
+.tour-h{font-size:1.2rem;font-weight:600;line-height:1.3;margin-bottom:8px;outline:none}
+.tour-txt{line-height:1.55;color:var(--text2);margin-bottom:12px}
+.tour-txt b,.tour-note b,.tour-tip b{color:var(--text);font-weight:600}
+.tour-note{display:flex;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:7px 8px;margin:0 -8px 2px;width:calc(100% + 16px);color:var(--text2);font-size:.95rem;line-height:1.5;cursor:pointer}
+.tour-note:hover,.tour-note.hot{background:var(--bg3);border-color:var(--border2)}
+.tour-note i{flex:0 0 22px;height:22px;border-radius:50%;background:#f59e0b;color:#1a1204;font:700 12px/22px 'DM Sans',sans-serif;text-align:center}
+.tour-note.nopin{cursor:default}
+.tour-note.nopin i{background:var(--bg4);color:var(--text2)}
+.tour-tip{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.3);line-height:1.5;color:var(--text2)}
+.tour-tip b:first-child{display:block;margin-bottom:2px}
+.tour-foot{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.tour-foot span{flex:1;text-align:center;font-size:.82rem;color:var(--text2)}
+.tour-toc h4{font-size:.9rem;font-weight:600;margin:14px 0 4px}
+.tour-toc h4:first-child{margin-top:0}
+.tour-toc button{display:block;width:100%;text-align:left;background:none;border:none;border-radius:6px;padding:5px 8px;color:var(--text2);font-size:.92rem;line-height:1.4;cursor:pointer}
+.tour-toc button:hover,.tour-toc button.on{background:var(--bg4);color:var(--text)}
+#tourPanel button:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+@media(max-width:1000px){
+  body.tour-on{--tw:0px;padding-bottom:46vh}
+  #tourPanel{width:100%;top:auto;height:46vh;border-left:none;border-top:1px solid var(--border2)}
+  #tourLayer{bottom:46vh}
+  body.tour-on .overlay,body.tour-on .img-overlay,body.tour-on .login-screen,body.tour-on .todo-panel{bottom:46vh}
+  body.tour-on .modal{max-height:50vh}
+  body.tour-on .img-preview-wrap{height:44vh}
+  body.tour-on .img-preview-wrap img{max-width:90vw;max-height:42vh}
+  .tour-demo{display:none}
+}
+@media(prefers-reduced-motion:reduce){#tourHole,.tour-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -910,6 +965,8 @@ body.view-only .rq-rib{display:none}
     <div style="position:relative">
       <button class="icon-btn" id="menuBtn" title="Menu">⋯</button>
       <div class="dropdown-menu" id="menuDropdown">
+        <button onclick="tourStart()">🎓 Tracker walkthrough</button>
+        <hr>
         <div class="dropdown-section">Export</div>
         <button onclick="exportCSV()">📊 Export CSV (summary)</button>
         <button onclick="exportFullCSV()">📋 Full Data Export</button>
@@ -1914,7 +1971,13 @@ async function authHeaders(extra){
 }
 
 const SB = {
+  busy: 0, // requests in progress (the walkthrough waits for these before it starts)
   async req(method, path, body) {
+    if(window.TOUR_ON) return tourDb(method, path, body); // walkthrough running: example data only
+    SB.busy++;
+    try{ return await SB._req(method, path, body); } finally { SB.busy--; }
+  },
+  async _req(method, path, body) {
     const headers = await authHeaders({
       'Content-Type': 'application/json',
       'Prefer': 'return=representation',
@@ -1940,15 +2003,21 @@ const SB = {
 
   // Storage upload — returns public URL
   async upload(bucket, filePath, file) {
+    if(window.TOUR_ON) throw new Error('Not available in the walkthrough');
     const headers = await authHeaders();
-    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${filePath}`, {
-      method: 'POST', headers, body: file
-    });
+    SB.busy++;
+    let r;
+    try{
+      r = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${filePath}`, {
+        method: 'POST', headers, body: file
+      });
+    } finally { SB.busy--; }
     if (!r.ok) throw new Error('Upload failed: ' + await r.text());
     return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${filePath}`;
   },
 
   async deleteStorage(bucket, filePath) {
+    if(window.TOUR_ON) return;
     const headers = await authHeaders();
     await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${filePath}`, {
       method: 'DELETE', headers
@@ -4152,12 +4221,14 @@ function handleSpUpload(e,kind){ const f=e.target.files[0]; e.target.value=''; i
 // Writes one file into the target's SharePoint folder. Returns {finalName,spPath,url} or null (after a toast).
 // Never throws, so no caller can fail without a message.
 async function saveFileToSp(f,kind,item){
+  SB.busy++;   // the walkthrough won't start while a file is still saving
   try{ return await _saveFileToSp(f,kind,item); }
   catch(e){
     if(e instanceof SpStuckError){ spStuckToast(e); refreshSpStatus(kind); }
     else { console.error('[sharepoint] save failed:',e); toast(`SharePoint save failed for ${f?.name||'file'}: ${e?.message||e}`,'error',8000); }
     return null;
   }
+  finally{ SB.busy--; }
 }
 async function _saveFileToSp(f,kind,item){
   const T=SP_TARGETS[kind];
@@ -7173,6 +7244,10 @@ function reqThumbHTML(f,i,removable){
 const reqIsImg=f=>/^image\//.test(f.mime||'')||/\.(jpe?g|png|webp|gif)$/i.test(f.name);
 const reqIsVid=f=>/^video\//.test(f.mime||'')||/\.(mp4|mov|webm)$/i.test(f.name);
 async function reqBlob(f){
+  SB.busy++;
+  try{ return await _reqBlob(f); } finally{ SB.busy--; }
+}
+async function _reqBlob(f){
   const path=f.storage_path.split('/').map(encodeURIComponent).join('/');
   const r=await fetch(`${SUPABASE_URL}/storage/v1/object/authenticated/${REQ_BUCKET}/${path}`,{headers:await authHeaders(),cache:'no-store'});
   if(!r.ok) throw new Error('Download failed ('+r.status+') — the file may have been cleared from Supabase');
@@ -8217,6 +8292,688 @@ async function bootApp(){
   }
 })();
 
+</script>
+<script>
+// ═══════════════════════════════════════
+// TRACKER WALKTHROUGH (⋯ menu › Tracker walkthrough)
+// Drives the real tracker screens with made-up example data. While it runs (TOUR_ON), SB.req
+// answers from tourDb() instead of Supabase, so nothing is read from or saved to the live tracker.
+// Leaving reloads the page, which brings the live data back.
+// To update it: edit tourSteps(). Each step = {c:chapter, t:title, v:view, f:area to light up, b:text, n:[[selector,label,text]…], d:day-to-day tip}
+// ═══════════════════════════════════════
+window.TOUR_ON=false;
+let TDB={}, _tour={i:0,steps:[],view:'',toc:false,hot:-1,boxes:[]};
+
+// Tiny stand-in for the Supabase REST API: reads filter the example rows, writes do nothing
+function tourDb(method,path,body){
+  if(method!=='GET') return Promise.resolve(path.startsWith('rpc/')?null:[{id:'example',...(body||{})}]);
+  const [tbl,qs='']=path.split('?');
+  let rows=(TDB[tbl]||[]).slice(), limit=Infinity, offset=0;
+  qs.split('&').forEach(p=>{
+    const ix=p.indexOf('='); if(ix<0) return;
+    const c=p.slice(0,ix), v=decodeURIComponent(p.slice(ix+1));
+    if(c==='select'||c==='or') return;
+    if(c==='limit'){ limit=+v; return; }
+    if(c==='offset'){ offset=+v; return; }
+    if(c==='order'){
+      const keys=v.split(',').map(x=>x.split('.'));
+      rows.sort((a,b)=>{ for(const [f,dir] of keys){ const x=a[f]??'', y=b[f]??''; if(x!==y) return (x<y?-1:1)*(dir==='desc'?-1:1); } return 0; });
+      return;
+    }
+    const val=v.slice(v.indexOf('.')+1);
+    if(v.startsWith('eq.')) rows=rows.filter(r=>String(r[c])===val);
+    else if(v.startsWith('neq.')) rows=rows.filter(r=>String(r[c])!==val);
+    else if(v==='not.is.null') rows=rows.filter(r=>r[c]!=null);
+    else if(v==='is.null') rows=rows.filter(r=>r[c]==null);
+    else if(v==='is.false') rows=rows.filter(r=>!r[c]);
+    else if(v.startsWith('in.')){ const set=val.replace(/[()"]/g,'').split(','); rows=rows.filter(r=>set.includes(String(r[c]))); }
+    else if(v.startsWith('like.')) rows=rows.filter(r=>String(r[c]||'').startsWith(val.replace(/%$/,'')));
+  });
+  return Promise.resolve(JSON.parse(JSON.stringify(rows.slice(offset,offset+limit))));
+}
+
+// ── Views: put the tracker on a given screen ──
+function tourReset(){
+  document.querySelectorAll('.overlay,.img-overlay').forEach(o=>o.classList.add('hidden'));
+  $('loginScreen').classList.add('hidden');
+  reqOpenId=null; $('rqBody').innerHTML=''; $('detailBody').innerHTML='';
+  currentItemId=null; currentTab='timeline'; _itReqId=null; _reqTab='details';
+  closeEmoPicker(); document.body.classList.remove('tour-rx');
+  $('menuDropdown').classList.remove('open'); $('settingsMenu').classList.remove('open');
+  todoPanelOpen=false; $('todoPanel').classList.remove('open'); $('todoPanelBtn').classList.remove('active');
+  if(!$('reportAddRow').classList.contains('hidden')) toggleReportAdd();
+  _emOpen.clear(); _emEditing.clear(); tlOrder='oldest';
+  if(showArchive) toggleArchiveView();
+}
+const TOUR_VIEWS={
+  page(p){ if(currentPage!==p||p!=='main') showPage(p); if(p==='main') render(); },
+  login(){ $('loginForm').style.display=''; $('resetPwForm').style.display='none'; $('loginScreen').classList.remove('hidden'); $('loginSubmitBtn').disabled=false; $('loginSubmitBtn').textContent='Sign In'; },
+  menu(){ TOUR_VIEWS.page('main'); $('menuDropdown').classList.add('open'); },
+  settings(){ TOUR_VIEWS.page('main'); $('settingsMenu').classList.add('open'); },
+  archive(){ TOUR_VIEWS.page('main'); toggleArchiveView(); },
+  add(){ TOUR_VIEWS.page('main'); openAddModal(); $('add-name').value='Aster Ottoman Bed'; $('add-note').value='Sent quote request to Supplier A and Supplier B'; addPillSelected=['Supplier A','Supplier B']; initPillSelect('add-pill-input','add-pill-dd','add-pills',addPillSelected,false); },
+  card(id,tab,page){ TOUR_VIEWS.page(page||'main'); openDetail(id,tab); },
+  cardDeadline(){ TOUR_VIEWS.card('d1','timeline'); $('entryNote').value='Supplier A sending the sample tomorrow'; $('entryDeadline').value=offsetDate(5); $('entryDeadlineSupplier').value='Supplier A'; updateEntryDlBtn(); setTimeout(()=>{ if($('entryDlPanel')) toggleEntryDeadline(); },80); },
+  deadline(){ TOUR_VIEWS.card('d1','timeline'); openDeadlineModal('d1','x1'); },
+  suppliers(){ TOUR_VIEWS.card('d1','edit'); setTimeout(()=>{ const i=$('edit-pill-input'); if(i){ i.blur(); i.focus(); $('detailBody').scrollTop=9999; } },80); },
+  lightbox(){ TOUR_VIEWS.card('d1','images'); openImgPreview(0); },
+  dup(){ TOUR_VIEWS.card('d1','timeline'); openDupModal('d1'); },
+  airmail(){ TOUR_VIEWS.page('logistics'); openAirmailModal('am1'); },
+  day(){ TOUR_VIEWS.page('calendar'); calGoToday(); openCalDay(todayISO()); },
+  todo(add){ TOUR_VIEWS.page('main'); toggleTodoPanel(); if(add) toggleReportAdd(); },
+  req(id,tab,then){ TOUR_VIEWS.page('requests'); if(tab==='messages') document.body.classList.add('tour-rx'); return openReqModal(id).then(()=>{ if(reqOpenId===id&&tab&&tab!=='details') setReqTab(tab); if(then&&reqOpenId===id) return then(); }); },
+  reqLink(){ return TOUR_VIEWS.req('r1','details',()=>openReqLink('r1')); },
+  reqNotify(){ return TOUR_VIEWS.req('r1','messages',openReqNotify); },
+  // the action window won't open while r1's action is outstanding, so show it on the customer service one
+  reqAct(){ return TOUR_VIEWS.req('r3','messages',()=>{ openReqAct(); $('raIns').value='Send us a photo of the bolts in the pack'; }); },
+  reqDone(){ return TOUR_VIEWS.req('r1','details',()=>{ completeRequest('r1'); $('rdNotes').value='Both sizes quoted and the margin sheet is attached.'; }); },
+  reqNew(){ TOUR_VIEWS.page('requests'); return openReqNew(); },
+  emails(openId){ TOUR_VIEWS.page('emails'); if(openId) return emailToggle(openId); }
+};
+
+// ── Start / leave ──
+function tourSaved(){ try{ return +localStorage.getItem('bt_tour_step')||0; }catch(e){ return 0; } }
+async function tourStart(){
+  if(window.TOUR_ON||_tour.starting) return;
+  _tour.starting=true;
+  // Let any save that's in progress finish first
+  let quiet=0; const t0=Date.now();
+  while(quiet<3&&Date.now()-t0<15000){ await new Promise(r=>setTimeout(r,120)); quiet=SB.busy?0:quiet+1; }
+  _tour.starting=false;
+  if(quiet<3){ toast('The tracker is still saving. Try the walkthrough again in a moment.','error'); return; }
+  window.TOUR_ON=true;
+  try{
+    TDB=tourData();
+    _lastKnownItemsTs=null; _lastKnownAirmailTs=null; _lastKnownReqTs=null; _lastKnownEmailTs=null; _lastKnownTodoTs=null; _lastKnownQarmaTs=null;
+    _reqKnownIds=null; _emailKnownIds=null; _reqAvailable=true; _emailAvailable=true; _emItemCache={}; _emailView='new';
+    emailNew=[]; reqData=[]; reqLinks=[]; _reqPending=[]; _reqDept=''; setReqSeg('status','open'); emailAliases=TDB.email_ref_aliases;
+    [_emSel,_emBodies,_emComp].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
+    Object.keys(calFilter).forEach(k=>{ calFilter[k]=true; $('calLegend-'+k)?.classList.remove('off'); });
+    segmentFilter='all'; activeCardFilter=''; calYear=null;
+    ['searchInput','logisticsSearch','qcSearch','reqSearch','emailSearch','categoryFilter','stageFilter'].forEach(id=>{ $(id).value=''; });
+    $('sortSelect').value='days_inactive'; $('logisticsSort').value='days_arrival'; $('qcSort').value='days_inspection';
+    $('toastWrap').innerHTML='';
+    tourReset();
+    await loadData(true);
+    await Promise.all([loadAirmail(),loadQarmaData(),loadTodo().then(()=>loadReports()),loadRequests(),loadCalendarTasks()]);
+    await loadEmails(); updateNotifBadge();
+    _tour.steps=tourSteps(); tourBuild();
+    const i=tourSaved(); tourGo(i>0&&i<_tour.steps.length?i:0);
+  }catch(e){ console.error('Walkthrough failed to start:',e); alert('The walkthrough could not start. The tracker will reload with your live data.'); location.reload(); }
+}
+function tourEnd(finished){
+  try{ localStorage.setItem('bt_tour_step',finished?0:_tour.i); }catch(e){}
+  location.reload();   // the one sure way back to live data
+}
+
+// ── Panel ──
+function tourBuild(){
+  document.body.classList.add('tour-on');
+  const layer=document.createElement('div'); layer.id='tourLayer'; layer.setAttribute('aria-hidden','true');
+  const p=document.createElement('aside'); p.id='tourPanel'; p.setAttribute('aria-label','Tracker walkthrough');
+  document.body.append(layer,p);
+  p.addEventListener('click',e=>{
+    const b=e.target.closest('[data-t]'); if(!b) return;
+    const [a,x]=b.dataset.t.split(':');
+    if(a==='next') tourNext(1); else if(a==='back') tourNext(-1); else if(a==='end') tourEnd(false);
+    else if(a==='toc'){ _tour.toc=!_tour.toc; tourPaint(); } else if(a==='go'){ tourGo(+x); } else if(a==='note') tourHot(+x,true);
+  });
+  ['mouseover','focusin'].forEach(ev=>p.addEventListener(ev,e=>{ const b=e.target.closest('[data-t^="note:"]'); if(b) tourHot(+b.dataset.t.slice(5)); }));
+  // The tracker itself is look-only during the tour: scrolling and hovering work, clicks and typing don't
+  const inPanel=e=>e.target instanceof Node&&p.contains(e.target);
+  const stop=e=>{ if(inPanel(e)) return; e.preventDefault(); e.stopImmediatePropagation(); };
+  ['mousedown','mouseup','pointerdown','pointerup','dblclick','auxclick','dragstart','dragover','drop','beforeinput','input','change','submit','paste'].forEach(ev=>window.addEventListener(ev,stop,true));
+  window.addEventListener('click',e=>{
+    if(inPanel(e)) return; stop(e);
+    const hit=_tour.boxes.filter(b=>e.clientX>=b.l&&e.clientX<=b.r&&e.clientY>=b.t&&e.clientY<=b.b).sort((a,b)=>(a.r-a.l)*(a.b-a.t)-(b.r-b.l)*(b.b-b.t))[0];
+    if(hit) tourHot(hit.i);   // clicking a numbered part shows its explanation
+  },true);
+  ['keydown','keyup','keypress'].forEach(ev=>window.addEventListener(ev,e=>{
+    e.stopImmediatePropagation();
+    if(e.ctrlKey||e.metaKey||e.altKey||/^F\d+$/.test(e.key)) return;
+    const onBtn=inPanel(e)&&['Enter',' ','Tab'].includes(e.key); if(onBtn) return;
+    if(e.key==='Tab'){ e.preventDefault(); if(ev==='keydown') p.querySelector('[data-t="next"]')?.focus(); return; }
+    if(inPanel(e)&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
+    e.preventDefault(); if(ev!=='keydown'||e.repeat) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown') tourNext(1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp') tourNext(-1);
+    else if(e.key==='Escape') tourEnd(false);
+  },true));
+  setInterval(tourPins,120);
+  window.addEventListener('scroll',tourPins,true); window.addEventListener('resize',tourPins);
+}
+function tourNext(d){ if(_tour.i+d>=_tour.steps.length) return tourEnd(true); if(_tour.i+d>=0) tourGo(_tour.i+d); }
+async function tourGo(i){
+  const s=_tour.steps[i]; _tour.i=i; _tour.toc=false; _tour.hot=-1;
+  try{ localStorage.setItem('bt_tour_step',i); }catch(e){}
+  const key=JSON.stringify(s.v);
+  if(key!==_tour.view){
+    _tour.view=key; tourReset(); window.scrollTo(0,0);
+    document.querySelectorAll('.table-wrap,.logi-table-wrap,.modal-body').forEach(el=>{ el.scrollTop=0; el.scrollLeft=0; });
+    try{ await TOUR_VIEWS[s.v[0]](...s.v.slice(1)); }catch(e){ console.error('Walkthrough view failed:',s.v,e); }
+    if(_tour.i!==i) return;   // moved on while it was loading
+  }
+  tourPaint(); tourPins();
+  if(s.v[0]==='page') window.scrollTo(0,0);
+  const bring=()=>{
+    if(_tour.i!==i||_tour.hot>=0) return;
+    const el=tourFind(s.f||(s.n||[]).map(n=>n[0]).find(Boolean)); if(!el) return;
+    if(!s.f){ const r=tourRect(el); if(r.ok&&(r.b-r.t)>r.full.height*.5) return; }   // mostly in view already
+    tourReveal(el);
+  };
+  setTimeout(bring,60); setTimeout(bring,450);   // again once lookups have filled in
+}
+function tourPaint(){
+  const p=$('tourPanel'), s=_tour.steps[_tour.i], N=_tour.steps.length;
+  const top=`<div class="tour-top"><div class="tour-top-row"><b>🎓 Tracker walkthrough</b>
+      <button class="btn btn-ghost btn-sm" data-t="toc" aria-expanded="${_tour.toc}">${_tour.toc?'Back to step':'Contents'}</button>
+      <button class="btn btn-ghost btn-sm" data-t="end" title="Leave and go back to the live tracker (Esc). Your place is kept.">Exit</button></div>
+      <div class="tour-demo">Example data only. Nothing here touches the live tracker.</div>
+      <div class="tour-bar"><i style="width:${Math.round((_tour.i+1)/N*100)}%"></i></div></div>`;
+  if(_tour.toc){
+    let c='', h='';
+    _tour.steps.forEach((x,i)=>{ if(x.c!==c){ c=x.c; h+=`<h4>${c}</h4>`; } h+=`<button data-t="go:${i}" class="${i===_tour.i?'on':''}">${x.t}</button>`; });
+    p.innerHTML=top+`<div class="tour-body tour-toc">${h}</div>`;
+    p.querySelector('.on')?.scrollIntoView({block:'center'}); return;
+  }
+  p.innerHTML=top+`<div class="tour-body" aria-live="polite"><div class="tour-ch">${s.c}</div><div class="tour-h">${s.t}</div>
+      ${s.b?`<div class="tour-txt">${s.b}</div>`:''}
+      ${(s.n||[]).map(([sel,l,t],i)=>`<button class="tour-note${sel?'':' nopin'}" data-t="note:${i}"><i>${i+1}</i><span><b>${l}</b>${t?' '+t:''}</span></button>`).join('')}
+      ${s.d?`<div class="tour-tip"><b>Day to day</b>${s.d}</div>`:''}</div>
+    <div class="tour-foot"><button class="btn btn-ghost" data-t="back"${_tour.i?'':' disabled'}>← Back</button><span>${_tour.i+1} of ${N}</span>
+      <button class="btn" data-t="next">${_tour.i===N-1?'Finish':'Next →'}</button></div>`;
+}
+
+// ── Numbered pins ──
+function tourFind(sel){
+  if(!sel) return null;
+  if(typeof sel==='function'){ try{ return sel(); }catch(e){ return null; } }
+  return [...document.querySelectorAll(sel)].find(el=>el.offsetParent!==null||el.getClientRects().length)||null;
+}
+// The part of an element you can actually see (inside its scroll areas and the tracker side of the screen)
+function tourRect(el){
+  const full=el.getBoundingClientRect(), L=$('tourLayer').getBoundingClientRect();
+  let l=Math.max(full.left,L.left), t=Math.max(full.top,L.top), r=Math.min(full.right,L.right), b=Math.min(full.bottom,L.bottom);
+  let fixed=false;
+  for(let p=el;p&&p!==document.body;p=p.parentElement){
+    const cs=getComputedStyle(p); if(cs.position==='fixed'){ fixed=true; break; }
+    if(p!==el&&/(auto|scroll|hidden)/.test(cs.overflowX+cs.overflowY)){ const q=p.getBoundingClientRect(); l=Math.max(l,q.left); t=Math.max(t,q.top); r=Math.min(r,q.right); b=Math.min(b,q.bottom); }
+  }
+  if(!fixed&&!el.closest('.header')){ // under the sticky bars = not visible
+    const bar=el.closest('.page-header')?null:document.querySelector('.page.active .page-header');
+    t=Math.max(t,(bar||document.querySelector('.header')).getBoundingClientRect().bottom);
+  }
+  return {l,t,r,b,ok:r-l>5&&b-t>5,whole:t-full.top<3&&full.bottom-b<3&&l-full.left<3&&full.right-r<3,full};
+}
+function tourReveal(el){ if(el&&!tourRect(el).whole) el.scrollIntoView({block:el.offsetHeight>innerHeight*.6?'start':'center',inline:'nearest'}); tourPins(); }
+function tourHot(i,scroll){
+  _tour.hot=i;
+  document.querySelectorAll('#tourPanel .tour-note').forEach((n,k)=>{ n.classList.toggle('hot',k===i); if(k===i) n.scrollIntoView({block:'nearest'}); });
+  const sel=_tour.steps[_tour.i].n?.[i]?.[0]; if(scroll&&sel) tourReveal(tourFind(sel));
+  tourPins();
+}
+function tourPins(){
+  const layer=$('tourLayer'), s=_tour.steps[_tour.i]; if(!layer||!s) return;
+  const L=layer.getBoundingClientRect(); let html=''; const pins=[]; _tour.boxes=[];
+  const px=n=>Math.round(n)+'px';
+  const focus=s.f&&tourFind(s.f);
+  if(focus){ const r=tourRect(focus); if(r.ok) html+=`<div id="tourHole" style="left:${px(r.l-6)};top:${px(r.t-6)};width:${px(r.r-r.l+12)};height:${px(r.b-r.t+12)}"></div>`; }
+  (s.n||[]).forEach(([sel],i)=>{
+    const el=sel&&tourFind(sel); if(!el) return; const r=tourRect(el); if(!r.ok) return;
+    _tour.boxes.push({i,...r}); const hot=_tour.hot===i?' hot':'';
+    html+=`<div class="tour-box${hot}" style="left:${px(r.l-3)};top:${px(r.t-3)};width:${px(r.r-r.l+6)};height:${px(r.b-r.t+6)}"></div>`;
+    let x=Math.min(Math.max(r.l-17,2),L.width-24), y=Math.min(Math.max(r.t-12,2),L.height-24);
+    for(let g=0;g<12&&pins.some(p=>Math.abs(p.x-x)<23&&Math.abs(p.y-y)<23);g++){ x+=24; if(x>L.width-24){ x=Math.max(r.l-17,2); y+=24; } }
+    pins.push({x,y,i,hot});
+  });
+  html+=pins.map(p=>`<div class="tour-pin${p.hot}" style="left:${px(p.x)};top:${px(p.y)}">${p.i+1}</div>`).join('');
+  if(html!==_tour.html){
+    _tour.html=html;
+    const h=$('tourHole'), m=html.match(/^<div id="tourHole" style="([^"]*)"><\/div>/);   // keep the spotlight element so it glides
+    if(h&&m){ h.style.cssText=m[1]; while(h.nextSibling) h.nextSibling.remove(); h.insertAdjacentHTML('afterend',html.slice(m[0].length)); }
+    else layer.innerHTML=html;
+  }
+}
+
+// ── Example data. Everything below is made up; nothing is read from or written to Supabase during the tour ──
+function tourData(){
+  const D=n=>offsetDate(n);
+  const T=(n,h=9,m=0)=>{ const d=new Date(); d.setDate(d.getDate()+n); d.setHours(h,m,0,0); return d.toISOString(); };
+  const now=new Date().toISOString();
+  const XL=iso=>String(Math.round((Date.parse(iso)-Date.parse('1899-12-31'))/86400000)+1); // BC sends dates as Excel serials
+  const SY='syrus.cripps@birlea.com', BE='bethany.herron@birlea.com', MI='michael.prime@birlea.com';
+  const SAM='sam.example@birlea.com', ALEX='alex.example@birlea.com';
+  const SP=SP_HOST+'/example/';
+  const pic=(bg,body)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/><rect y="290" width="400" height="110" fill="#00000022"/>${body}</svg>`);
+  const bed=pic('#d9cfc2','<rect x="70" y="130" width="260" height="110" rx="14" fill="#7c8a94"/><rect x="60" y="215" width="280" height="70" rx="10" fill="#93a1ab"/><rect x="85" y="190" width="100" height="40" rx="12" fill="#fff"/><rect x="215" y="190" width="100" height="40" rx="12" fill="#fff"/><rect x="70" y="285" width="14" height="24" fill="#4b3b2b"/><rect x="316" y="285" width="14" height="24" fill="#4b3b2b"/>');
+  const swatch=pic('#b9c2c8','<g fill="#7c8a94"><rect x="60" y="60" width="130" height="130" rx="8"/></g><rect x="210" y="60" width="130" height="130" rx="8" fill="#a58f7a"/><rect x="60" y="210" width="130" height="130" rx="8" fill="#55616a"/><rect x="210" y="210" width="130" height="130" rx="8" fill="#c9b79f"/>');
+
+  const items=[], timeline_entries=[], file_links=[];
+  let k=0;
+  const item=(id,name,category,ref_code,stage,sup,tl,extra)=>{
+    items.push({id,name,category,ref_code,stage,supplier:sup.join(', '),supplier_arr:sup,updated_at:now,sample_skus:[],qc_sample_codes:[],deadlines:[],...extra});
+    tl.forEach(([n,note,by])=>timeline_entries.push({id:'t'+(++k),item_id:id,date:D(n),note,created_by:by||SY,created_at:T(Math.min(n,0),9,k%50)}));
+  };
+  const A='Supplier A',B='Supplier B',C='Supplier C';
+  item('d1','Aster Ottoman Bed','Birlea','BIR-100001','Sampling',[A,B],[
+    [-24,'Sent quote request to Supplier A and Supplier B for 3 sizes',SY],
+    [-19,'Supplier B quoted. Supplier A to follow once fabric is confirmed',BE],
+    [-12,'Supplier A quote received. Margin sheet saved in Files',MI],
+    [-8,'Sample ordered from Supplier A in grey',SY],
+    [-2,'Supplier A confirmed the sample is finished and being packed',BE],
+    [6,'Chase Supplier A for tracking if nothing received',SY]
+  ],{notes:'Keep the headboard height under 110cm.\nJake prefers the darker grey.\nSupplier B can do a drawer version later if this one sells.',
+    deadlines:[{id:'x1',supplier:A,type:'Sample',date:D(5),done:false},{id:'x2',supplier:B,type:'Quote',date:D(12),done:false},{id:'x3',supplier:A,type:'Quote',date:D(-13),done:true,doneDate:D(-12)}]});
+  item('d2','Harper 2 Drawer Bedside','JFS','JFS-100002','Quoting',[C],[[-9,'Quote request sent to Supplier C',SY],[-5,'Supplier C asked for the drawer runner spec. Sent it over',SY]],
+    {deadlines:[{id:'x4',supplier:C,type:'Quote',date:D(0),done:false}]});
+  item('d3','Linden Kids Bed','Exclusive - Happy Beds','EXCL-100003','Quoting',[A],[[-6,'Request Received - Single and small double in white - Syrus is working on this',SY],[-1,'Quote requested from Supplier A for both sizes',SY]]);
+  item('d4','Cloud 1500 Mattress','SleepSoul','SS-100004','Awaiting Jake Approval',[B],[[-16,'Sample received and photographed',BE],[-10,'Costs and photos sent to Jake for approval',SY]]);
+  item('d5','Kent Sideboard','W&G','WG-100005','Awaiting Spec Forms',[C],[[-4,'Spec form sent to Supplier C to complete',BE]]);
+  item('d6','EXAMPLE46OAK - 1042','Customer Service Enquiries','CS-100006','Awaiting Response',[A],[[-8,'Sent query to Factory - Beth is working on this',BE]]);
+  item('d7','Rowan 3 Door Wardrobe','Birlea','BIR-100007','Ordered / Complete',[B],[[-3,'Order placed. Nothing further needed',MI]]);
+  item('d8','Carton label refresh','Miscellaneous','MISC-100008','To-Do',[],[[-6,'Pull together the current label artwork',SY]]);
+  item('d9','Tilda Dressing Table','Birlea','BIR-100009','On Hold',[C],[[-40,'On hold until the new range plan is agreed',MI]]);
+  item('q1','Marlow TV Unit','Birlea','BIR-100010','QC',[A],[[-5,'First inspection failed on the door alignment. Factory reworking',SY],[-1,'Reinspection booked',SY]],
+    {qc_sample_codes:[{code:'SAM-EXAMPLE-101'},{code:'SAM-EXAMPLE-102'}],qc_planned_container:'F99001'});
+  item('q2','Fern Compact Desk','W&G','WG-100011','QC',[C],[[-2,'Ready for inspection',BE]],{qc_sample_codes:[{code:'SAM-EXAMPLE-201'}]});
+  item('l1','Sienna Dining Chairs','Birlea','BIR-100012','Loaded / Shipped',[B],[[-11,'QC passed and loaded',SY]],
+    {ship_method:'container',container_num:'F99010',transfer_order:'TF-EXAMPLE-1',ship_date:D(-10),transfer_receipt_date:D(9),sample_skus:['SAM-EXAMPLE-301']});
+  item('l2','Brook Wall Shelf','SleepSoul','SS-100013','Loaded / Shipped',[A],[[-30,'Loaded with the main order',SY]],
+    {ship_method:'container',container_num:'F99008',ship_date:D(-28),transfer_receipt_date:D(-1)});
+  item('l3','Ivy Fabric Samples','JFS','JFS-100014','Loaded / Shipped',[C],[[-3,'Sent by courier',BE]],
+    {ship_method:'airmail',airmail_courier:'DHL',airmail_tracking:'EXAMPLE123456',airmail_transfer_order:'TF-EXAMPLE-2',airmail_ship_date:D(-3),airmail_receipt_date:D(2),ship_date:D(-3),transfer_receipt_date:D(2),sample_skus:['SAM-EXAMPLE-302']});
+  item('a1','Oslo Bunk Bed','Birlea','BIR-100015','Cancelled / Dropped',[A],[[-90,'Dropped. Cost came back too high',MI]],{archived:true});
+
+  const file=(id,name,kind,n,path)=>file_links.push({id,item_id:'d1',name,kind,url:SP+encodeURIComponent(name),added_date:D(n),is_upload:true,is_image:false,sp_path:path,created_at:T(n)});
+  file('f1',`BIR-100001 - Aster Ottoman Bed - Margin Sheet ${ukDateDots()}.xlsx`,'margin',-12,SP_TARGETS.margin.rootLabel+'\\Birlea\\example.xlsx');
+  file('f2',`BIR-100001 - Aster Ottoman Bed - Quotation ${ukDateDots()}.pdf`,'quote',-19,SP_TARGETS.quote.rootLabel+'\\example.pdf');
+  const img=(id,name,url)=>file_links.push({id,item_id:'d1',name,url,kind:'',added_date:D(-2),is_upload:true,is_image:true,created_at:T(-2)});
+  img('i1','Aster Ottoman Bed - Image.jpg',bed); img('i2','Aster fabric options - Image.jpg',swatch);
+
+  const insp=(id,code,nm,seq,re,n,con)=>({inspection_id:id,item_number:code,item_name:nm,sequence_identifier:seq,reinspection_of:re,scheduled_inspection_date:D(n)+'T00:00:00',
+    inspector_name:'Example Inspector',inspection_type:'Final',order_number:'PO-EXAMPLE-'+(seq||1),conclusion:con,link_to_report:con==='Pending'?'':'https://example.com',updated_at:now});
+  const req=(id,ref,o)=>({id,ref,department:'Sales',requested_by:SAM,request_type:'New Product Development',customer:'',title:'',cs_ticket:'',description:'',target_price:'',
+    status:'In Progress',assigned_to:'',buyer_unread:false,completion_notes:'',updated_at:now,last_actioned_at:null,...o});
+  const email=(id,item_id,n,o)=>({id,item_id,ref_code:'BIR-100001',status:'new',direction:'in',from_name:'Li (Supplier A)',from_email:'li@supplier-a.example',to_emails:'Syrus',
+    received_at:T(n,8,20+n),has_attachments:false,conversation_id:'c'+id,match_method:'subject',suggestion_dismissed:false,deadline_decided:false,updated_at:now,...o});
+
+  return {
+    suppliers:[A,B,C].map(name=>({name})), items, timeline_entries, file_links,
+    airmail:[{id:'am1',name:'Aster handle samples',category:'Birlea',supplier:A,courier:'FedEx',tracking_number:'EXAMPLE987654',sent_date:D(-2),receipt_date:D(3),notes:'Three finishes to choose from.',item_id:'d1',created_at:T(-2),updated_at:now},
+             {id:'am2',name:'General fabric book',category:'Miscellaneous',supplier:C,courier:'UPS',tracking_number:'EXAMPLE555111',sent_date:D(-6),receipt_date:D(0),notes:'',item_id:null,arrived:true,created_at:T(-6),updated_at:now}],
+    transfer_orders:[{item_no:'SAM-EXAMPLE-301',document_no:'TF-EXAMPLE-1',shipment_date:XL(D(-10)),receipt_date:XL(D(9)),asn_purchase_order_no:'F99010'},
+                     {item_no:'SAM-EXAMPLE-302',document_no:'TF-EXAMPLE-2',shipment_date:XL(D(-3)),receipt_date:XL(D(2)),asn_purchase_order_no:'EMPTY'}],
+    posted_asn:[{asn_no:'F99008',confirmed_shipment_date:XL(D(-28)),expected_receipt_date:XL(D(-1))}],
+    inbound_asn:[{asn_no:'F99001',confirmed_shipment_date:XL(D(8)),expected_receipt_date:XL(D(40))}],
+    qarma_inspections:[insp('n1','SAM-EXAMPLE-101','Marlow TV Unit Oak',1,null,-6,'Rejected'),insp('n2','SAM-EXAMPLE-102','Marlow TV Unit White',1,null,-6,'Approved'),
+                       insp('n3','SAM-EXAMPLE-101','Marlow TV Unit Oak',2,'n1',4,'Pending'),insp('n4','SAM-EXAMPLE-201','Fern Compact Desk',1,null,1,'Pending')],
+    todo_items:[{id:'w1',type:'task',text:'Send Jake the photos of the Cloud mattress',assignee:'Syrus',position:0,updated_at:now},
+                {id:'w2',type:'task',text:'Check the Aster margin sheet against the new quote',assignee:'Beth',position:1,updated_at:now},
+                {id:'w3',type:'task',text:'Confirm range plan dates',assignee:'Michael',position:2,updated_at:now},
+                {id:'w4',type:'task',text:'Book the sample room',assignee:'',completed:true,position:3,updated_at:now},
+                {id:'w5',type:'report',text:'Example weekly report',position:Math.min(5,Math.max(1,new Date().getDay())),updated_at:now},
+                {id:'w6',type:'report',text:'Second example report',position:new Date().getDay()===1?3:1,completed:true,updated_at:now}],
+    requests:[
+      req('r1','REQ-9001',{customer:'Happy Beds',title:'Kids bed, white, single and small double',description:'Happy Beds would like a simple white kids bed in two sizes.\nPhotos of the style they like are attached.',target_price:'£129 single',assigned_to:SY,created_at:T(-6),acknowledged_at:T(-6,11),acknowledged_by:SY,last_actioned_at:T(-1),updated_at:T(-1)}),
+      req('r2','REQ-9002',{customer:'Wayfair',title:'Storage bench for end of bed',description:'Looking for an upholstered bench with storage, to match the Aster range.',status:'New',buyer_unread:true,created_at:T(-3),updated_at:T(-3)}),
+      req('r3','REQ-9003',{department:'Customer Service',requested_by:ALEX,request_type:'Customer Service',title:'EXAMPLE46OAK',cs_ticket:'1042',description:'Customer is missing the bolt pack. Can the factory confirm the bolt sizes?',assigned_to:BE,buyer_unread:true,created_at:T(-8),last_actioned_at:T(-8),updated_at:T(-1)}),
+      req('r4','REQ-9004',{request_type:'Margin Sheets',title:'Margin sheet for the Rowan wardrobe',status:'Complete',assigned_to:MI,created_at:T(-20),completed_at:T(-15),updated_at:T(-15),completion_notes:'Margin sheet attached.'})],
+    request_items:[{request_id:'r1',item_id:'d3',created_at:T(-6)},{request_id:'r3',item_id:'d6',created_at:T(-8)}],
+    request_messages:[
+      {id:'m1',request_id:'r1',author:SY,body:'Thanks Sam. We have this and will ask for quotes today.',created_at:T(-6,11,5)},
+      {id:'m2',request_id:'r1',author:SAM,body:'Great. They would also consider a drawer underneath.',created_at:T(-5,14,10)},
+      {id:'m3',request_id:'r1',author:SY,body:'⚡ Action needed: Confirm whether the drawer is a must or a nice to have',created_at:T(-1,10,0)},
+      {id:'m4',request_id:'r3',author:ALEX,body:'Any news on the bolt sizes? The customer has called again.',created_at:T(-1,15,30)}],
+    request_actions:[{id:'ac1',request_id:'r1',message_id:'m3',instruction:'Confirm whether the drawer is a must or a nice to have',status:'open',created_at:T(-1,10,0)}],
+    request_files:[{id:'rf1',request_id:'r1',name:'customer-style-photo.jpg',mime:'image/jpeg',size:120000,storage_path:'',uploaded_by:SAM,is_completion:false,created_at:T(-6)},
+                   {id:'rf2',request_id:'r1',name:'size-brief.pdf',mime:'application/pdf',size:80000,storage_path:'',uploaded_by:SAM,is_completion:false,created_at:T(-6)}],
+    request_notifications:[{id:'no1',request_id:'r1',type:'action',sent_by:SY,status:'sent',source:'auto',created_at:T(-1,10,0)}],
+    request_message_reactions:[{id:'re1',request_id:'r1',message_id:'m1',emoji:'👍',author:SAM,created_at:T(-6,11,20)}],
+    app_users:[{email:SAM,display_name:'Sam (example)',department:'Sales',role:'requester'},{email:ALEX,display_name:'Alex (example)',department:'Customer Service',role:'requester'}],
+    email_ref_aliases:[{ref_code:'BIR-999001',item_id:'d1'}],
+    email_updates:[
+      email('e1','d1',-1,{subject:'RE: BIR-100001 Aster Ottoman Bed sample',preview:'Hello Syrus, the sample is packed. The courier collects later than planned, so please expect it three days later than we said.',
+        body:'Hello Syrus,\n\nThe sample is packed. The courier collects later than planned, so please expect it three days later than we said.\n\nBest regards,\nLi',has_attachments:true,
+        suggested_summary:'Supplier A: sample packed, arriving 3 days later than planned',suggested_deadline:{kind:'add',type:'Sample',date:D(8),reason:'courier collecting later'}}),
+      email('e2','d1',0,{subject:'RE: BIR-100001 Aster Ottoman Bed sample',direction:'out',from_name:'Bethany Herron',from_email:BE,to_emails:'Li (Supplier A)',preview:'Hi Li, thank you. Please send the tracking number once it is collected.',
+        body:'Hi Li,\n\nThank you. Please send the tracking number once it is collected.\n\nBeth',suggested_summary:'Asked Supplier A for the tracking number',match_method:'thread'}),
+      email('e3','d2',0,{ref_code:'JFS-100002',subject:'JFS-100002 Harper bedside runner spec',from_name:'Mei (Supplier C)',from_email:'mei@supplier-c.example',preview:'Hello, we received the runner specification and will confirm the price.',body:'Hello, we received the runner specification and will confirm the price.'}),
+      email('e4',null,-1,{ref_code:'BIR-999002',subject:'BIR-999002 new fabric colours',from_name:'Li (Supplier A)',preview:'Please see our new fabric colours for next season.',body:'Please see our new fabric colours for next season.',match_method:null})]
+  };
+}
+
+// ── The script ──
+function tourSteps(){
+  const row=id=>`#tableBody tr[data-id="${id}"]`;
+  const tabs=(...ids)=>()=>ids.map(i=>$(i)).find(e=>e&&!e.classList.contains('hidden'));
+  const foot=txt=>()=>[...document.querySelectorAll('#detailFooter .btn')].find(b=>b.textContent.includes(txt));
+  const inBody=(sel,txt)=>()=>[...document.querySelectorAll(sel)].find(b=>b.textContent.includes(txt)&&b.getClientRects().length);
+  const spSec=k=>()=>$('spStatus-'+k)?.closest('.files-section>div');
+  const C1='Getting started',C2='The top bar',C3='The main list',C4='Item cards',C5='QC',C6='Logistics',C7='Buying Calendar',C8='Buying Team To-Do',C9='Requests',C10='Email updates',C11='Putting it together';
+  return [
+  // ── Getting started ──
+  {c:C1,t:'What the Buying Tracker is for',v:['page','main'],
+   b:`It is the one shared place for everything the buying team is working on. Each product or job has an <b>item card</b>, and the card holds its whole story: suppliers, status, dated updates, deadlines, files, photos, emails and shipping dates.<br><br>Everyone sees the same live information, so anyone can pick up where someone else left off.<br><br>Use <b>Next</b> and <b>Back</b>, or the arrow keys. Click a numbered note to highlight that part of the screen. <b>Contents</b> jumps to any part, and if you exit, it opens at the same place next time.`,
+   n:[['#tableBody','The item list','One row per item card. Click a row to open it.'],
+      ['#summaryCards','The counts','How much is at each point, and what needs chasing.'],
+      ['.header','The top bar','Requests, emails, refresh and settings.'],
+      ['.toolbar','The toolbar','Search, filters, adding items, the to-do list and the calendar.']]},
+  {c:C1,t:'How an item moves through the tracker',v:['page','main'],f:'#tableBody',
+   b:`Every card has a <b>status</b>. Not every item goes through all of them, but this is the usual shape:`,
+   n:[['','Quoting','Waiting on prices from suppliers.'],
+      ['','Sampling','A sample is being made or is on its way.'],
+      ['','Awaiting Jake Approval','Ready for Jake to decide.'],
+      ['','Awaiting Spec Forms / Awaiting Response','We need a form or an answer from someone else.'],
+      ['','QC','Being inspected. The card moves to the QC Tracker page.'],
+      ['','Loaded / Shipped','On its way. The card moves to the Logistics page.'],
+      ['','Ordered / Complete, To-Do, On Hold','Parked or finished. These are not chased.'],
+      ['','Cancelled / Dropped','Not going ahead. Archive it so it leaves the list and stops being counted as needing a chase.']],
+   d:`Changing the status to QC or Loaded / Shipped takes the card off this main list and onto its own page. If a card seems to have vanished, look there first.`},
+  {c:C1,t:'Signing in',v:['login'],f:'#loginForm',
+   b:`Use your work email and your tracker password. It keeps you signed in on that computer.`,
+   n:[['#loginEmail','Email','Your birlea.com address.'],['#loginPassword','Password','This is for the tracker only. It is not your Microsoft password.'],
+      ['#forgotPwBtn','Forgot password?','Type your email first, then click this. You get a link to choose a new password. Check junk if it does not arrive.']],
+   d:`Syrus, Beth and Michael can edit everything. View-only users can look but not change anything. Sales and Customer Service do not see the tracker. They are sent to their own Request page.`},
+
+  // ── Top bar ──
+  {c:C2,t:'Alerts and refreshing',v:['page','main'],f:'.header',
+   b:`This bar stays at the top on every page.`,
+   n:[['#syncIndicator','Connected','Green means it is talking to the database. If it says Error, check your internet before typing anything long.'],
+      ['#loggedInAs','Who you are','The account you are signed in with. Your updates are tagged with your initials.'],
+      ['#reqPageBtn','Requests','Requests from Sales and Customer Service. The red number is new requests plus ones with unread messages or files.'],
+      ['#emailPageBtn','Emails','Supplier emails waiting to be added to a card.'],
+      ['.header-right .btn[onclick="refreshData()"]','Refresh','Reloads everything straight away.'],
+      ['#refreshCountdown','Countdown','It checks for other people’s changes every few seconds. This pauses while you have an item card open, so your typing is not interrupted.'],
+      ['.theme-toggle','Light or dark','Your choice is remembered on that computer.']],
+   d:`You rarely need Refresh. If you have had a card open for a while, close it and the list catches up by itself.`},
+  {c:C2,t:'Settings: when an item counts as overdue',v:['settings'],f:'#settingsMenu',
+   b:`The cog sets how many days without an update turn an item green, amber or red.`,
+   n:[['#cfg-green','Green',`Updated recently. Set to ${CFG.green} days or fewer here.`],['#cfg-amber-lo','Amber',`Getting quiet. Anything up to ${CFG.amberHi} days here.`],
+      ['#cfg-red','Red',`Needs chasing. An item joins <b>Chase ASAP</b> once it reaches ${CFG.red} days.`],['#settingsMenu .btn','Save thresholds','Saved for you on this computer only. It does not change what others see.']]},
+  {c:C2,t:'The ⋯ menu',v:['menu'],f:'#menuDropdown',
+   b:`Exports, occasional admin jobs and sign out. This walkthrough lives here too.`,
+   n:[['#menuDropdown [onclick="tourStart()"]','Tracker walkthrough','Come back to this at any time.'],
+      ['#menuDropdown [onclick="exportCSV()"]','Export CSV (summary)','One line per live item with its latest note. Opens in Excel.'],
+      ['#menuDropdown [onclick="exportFullCSV()"]','Full Data Export','Every item, archived ones included, with every timeline entry. Useful as a backup.'],
+      ['#menuDropdown [onclick="importCSVClick()"]','Import from CSV','Adds items from one of those exports. It adds new cards and never updates existing ones, so importing twice gives you duplicates.'],
+      ['#menuDropdown [onclick="clearAllData()"]','Clear all data','<b>Do not use.</b> Permanently deletes every item for everyone.'],
+      ['#menuDropdown [onclick="backfillRefCodes()"]','Regenerate all ref codes','<b>Do not use.</b> Gives every live item a new code, so emails using the old codes stop matching.'],
+      ['#menuDropdown [onclick="signOut()"]','Sign out','Signs you out on this computer.']]},
+
+  // ── Main list ──
+  {c:C3,t:'The summary cards',v:['page','main'],f:'#summaryCards',
+   b:`Each box is a live count. They follow whatever search or filter is on.`,
+   n:[['#summaryCards .card:nth-child(1)','Total','Everything on the main list. Click to clear a status filter.'],
+      ['#summaryCards .card:nth-child(2)','Awaiting Jake Approval','Click to see only these.'],
+      ['#summaryCards .card:nth-child(3)','Quoting','Click to see only these. Click again to go back.'],
+      ['#summaryCards .card:nth-child(4)','Sampling','Works the same way.'],
+      ['#summaryCards .card:nth-child(5)','QC','Opens the QC Tracker page.'],
+      ['#summaryCards .card:nth-child(6)','Logistics','Opens the Logistics page.'],
+      ['#summaryCards .card:nth-child(7)','Chase ASAP',`Everything with no update for ${CFG.red} days or more.`]],
+   d:`Chase ASAP is the best place to start. Click it and work down the list.`},
+  {c:C3,t:'All Customers or Exclusive',v:['page','main'],f:'#segRail',
+   b:`Splits the list between our own ranges and products made for one customer.`,
+   n:[['#segBtnCustomers','All Customers','Birlea, W&G, SleepSoul, JFS, miscellaneous and customer service queries.'],['#segBtnExclusive','Exclusive','Anything in a category that starts with “Exclusive”, such as Happy Beds, Wayfair or NEXT. Click the same button again to show both.']],
+   d:`Your choice is remembered. If items seem to be missing, check whether one of these is still switched on.`},
+  {c:C3,t:'The alert strips',v:['page','main'],f:'#reqBanner',
+   b:`These appear only when something needs attention, and go away once it is dealt with.`,
+   n:[['#reqBanner','Requests','New, unassigned, or with unread messages. It turns red if a new request has waited two days or more.'],['#emailBanner','Supplier emails','How many are waiting, how many have a suggested update ready, and how many could not be matched to an item.']]},
+  {c:C3,t:'Search, filter and sort',v:['page','main'],f:'.toolbar',
+   b:`These work together, so you can search within a category or status.`,
+   n:[['#searchInput','Search','Finds by product name, supplier or ref code. What you type carries over to the Logistics and QC pages, where it also finds container, transfer order and tracking numbers.'],
+      ['#categoryFilter','Category','One brand or customer at a time.'],['#stageFilter','Status','One status at a time.'],
+      ['#sortSelect','Sort','Starts on days inactive, so the quietest items are at the top.'],
+      ['.toolbar .btn[onclick="openAddModal()"]','Add item','Starts a new item card.'],['#todoPanelBtn','Buying Team To-Do','Opens the shared task list.'],
+      ['#calendarBtn','Buying Calendar','Deadlines and arrivals by month.'],['#archiveToggleBtn','Archived','Shows items that have been put away.']]},
+  {c:C3,t:'Reading a row',v:['page','main'],f:'.table-wrap',
+   b:`Everything you need to know at a glance. Click anywhere on the row to open the card.`,
+   n:[[row('d3')+' .req-chip','Request','If it came from Sales or Customer Service, this opens their request.'],
+      [row('d2')+' .td-cat','Category','JFS is in bold red because it is the top priority.'],
+      [row('d1')+' .em-chip','New emails','Supplier emails waiting on this item. Click it to go straight to them.'],
+      [row('d4')+' .days-badge','Days inactive','Days since the last timeline entry. The row gets a red edge when it needs chasing.'],
+      [row('d1')+' .td-note','Latest note','The newest timeline entry.'],
+      [row('d1')+' .td-note span[title*="Sample"]','Next deadline','Days left until the soonest one. A plus sign means it is overdue. Hover to see them all.'],
+      [row('d7')+' td:nth-child(7)','A dash','Ordered, On Hold, To-Do and shipped items are not chased, so no days are counted.']],
+   d:`Only a timeline entry resets the days. Changing a status, adding a file or writing in Notes does not, so always add a line to the timeline when something happens.`},
+  {c:C3,t:'Archived items',v:['archive'],f:'.table-wrap',
+   b:`Archiving hides an item without losing anything. Open the card to bring it back.`,
+   n:[['#archiveBanner','You are in the archive','This strip is the reminder. Use “Back to active” to return.'],['#tableBody tr','An archived item','Opens as normal, with an Unarchive button at the bottom.']],
+   d:`Archive finished or dropped items. Only delete something that was a mistake.`},
+
+  // ── Item cards ──
+  {c:C4,t:'Adding a new item',v:['add'],f:'#addOverlay .modal',
+   b:`One card per product or range. If the work came from a Request, create the card from the request instead, so the two are linked.`,
+   n:[['#add-name','Name','The only box you must fill in. Use a name the team will recognise.'],['#add-category','Category','Sets the start of the ref code, such as BIR, WG, SS, JFS, EXCL or CS.'],
+      ['#add-pill-wrap','Suppliers','Type to search and pick one or more.'],['#add-stage','Status','Usually Quoting to start with.'],['#add-date','Date','The date of the first note.'],
+      ['#add-note','First timeline note','Worth filling in. It starts the history and the days count.'],['#addSaveBtn','Add Item','Creates the card and gives it a ref code.']]},
+  {c:C4,t:'Inside an item card',v:['card','d1','timeline'],f:'#detailOverlay .modal',
+   b:`Everything about the item is behind these tabs. Some only appear when they are needed.`,
+   n:[['#detailSub span:first-child','Ref code','Unique to this item. Click to copy it. Put it in the subject line of every email about this item.'],
+      ['#tabTimeline','Timeline','The dated history. This is the tab you will use most.'],['#tabEdit','Edit','Name, category, suppliers and status.'],['#tabNotes','Notes','Free text that is not tied to a date.'],
+      ['#tabFiles','Files','Margin sheets, spec forms and quotations.'],['#tabImages','Media','Photos and videos.'],['#tabEmails','Emails','Supplier emails for this item.'],
+      ['#tabAirmail','Airmail','Only shows when a courier parcel is linked to the item.']],
+   d:`QC, Logistics and Messages tabs also appear when the item is being inspected, is shipped, or is linked to a request. We will see each of those.`},
+  {c:C4,t:'The timeline',v:['card','d1','timeline'],f:'.timeline-entries',
+   b:`A line for every step: what was sent, what came back, what was agreed. It means nobody has to ask “where are we with this?”`,
+   n:[['.tentry:nth-child(5)','Latest update','The newest entry up to today. This is what shows as Latest Note on the main list.'],
+      ['.tentry .tl-tag','Initials','Who added it. SC is Syrus, MP is Michael, BH is Beth.'],
+      ['.tentry.future-entry','Scheduled entry','A note with a future date. It sits here as a reminder and does not count as an update until that day.'],
+      ['.tentry.future-entry .entry-btns','Edit or delete','The pencil corrects the wording. The cross removes the entry for good.'],
+      ['.timeline-toolbar .btn-xs','Order','Switch between oldest first and latest first.']]},
+  {c:C4,t:'Adding an update',v:['cardDeadline'],f:'#detailOverlay .modal',
+   b:`This is the most important habit in the tracker. A short line is enough.`,
+   n:[['#entryDate','Date','Today by default. Change it if you are catching up, or pick a future date for a reminder.'],
+      ['#entryNote','Note','Say who and what. “Supplier A sending sample tomorrow” is perfect. Press Enter to add it.'],
+      ['#entryDlBtn','Deadline','Optional. Set a deadline at the same time as the note.'],
+      ['#entryDlPanel','Deadline details','Which supplier, whether it is a quote, sample or QC deadline, and the date. Click Done, then Add.'],
+      ['.add-entry-row>.btn','Add','Saves the note, and the deadline if you set one.']],
+   d:`Add the line as soon as you send or receive something. It takes ten seconds and resets the days inactive.`},
+  {c:C4,t:'Deadlines',v:['card','d1','timeline'],f:'.timeline-toolbar',
+   b:`A card can have several at once, for example a sample from one supplier and a quote from another.`,
+   n:[['.timeline-toolbar .deadline-badge','Open deadline','Shows supplier, type and days left. Green has more than three days, amber is close, orange is today, red is late.'],
+      ['.timeline-toolbar .deadline-done-time','Completed','The last few finished ones stay visible with a tick.'],
+      ['.timeline-toolbar .btn[onclick^="openDeadlineModal"]','Add deadline','Adds another one without writing a note.']],
+   d:`Every deadline also appears on the Buying Calendar.`},
+  {c:C4,t:'Changing a deadline',v:['deadline'],f:'#deadlineOverlay .modal',
+   b:`Click any deadline badge to open it.`,
+   n:[['#deadlineSupplierInput','Supplier','Picks from the suppliers on the card.'],['#dlType-Sample','Type','Quote, Sample or QC. This sets its colour on the calendar.'],
+      ['#deadlineDateInput','Date','Change it if the supplier moves the date.'],['#deadlineCompleteBtn','Mark complete','Use this when it arrives. It records the date and stops the countdown.'],
+      ['#deadlineRemoveBtn','Remove','Only if it was added by mistake.']]},
+  {c:C4,t:'The Edit tab',v:['card','d1','edit'],f:'#detailBody',
+   b:`The main details. Nothing changes until you press <b>Save changes</b>.`,
+   n:[['#ef-name','Name',''],['#ef-category','Category','Changing this also changes the letters at the start of the ref code. The numbers stay the same. Emails sent with the old code may then need matching by hand, so get the category right early.'],
+      ['#detailBody .btn[onclick^="copyRefCode"]','Copy ref code','Then paste it into your email subject.'],['#edit-pill-wrap','Suppliers','Add or remove as you narrow it down.'],
+      ['#ef-stage','Status','Move the item along here.'],[foot('Save changes'),'Save changes','Choosing QC or Loaded / Shipped saves the card and takes you to that page.']],
+   d:`When you change a status, add a timeline line too, so it is clear why it moved.`},
+  {c:C4,t:'The supplier list',v:['suppliers'],f:'#detailOverlay .modal',
+   b:`Click in the box to see every supplier. The same list is shared by everyone.`,
+   n:[['#edit-pills .pill-tag','Chosen suppliers','Click the × to take one off this item.'],['#edit-pill-dd .pill-option','Pick from the list','Click to add or remove.'],
+      ['#edit-pill-dd .pill-dd-footer','New supplier','Type the name and click Add. Check the spelling, because it becomes available to everyone.'],
+      ['#edit-pill-dd .pill-option-del','The ✕ beside a name','Removes the supplier from the shared list. Items already using it keep it.']]},
+  {c:C4,t:'Notes',v:['card','d1','notes'],f:'#detailBody',
+   b:`For things that are always true about the item rather than something that happened: sizes to keep to, preferences, ideas for later.`,
+   n:[['#notesArea','Write anything','No date or initials are recorded.'],[foot('Save Notes'),'Save Notes','It does not save by itself.']],
+   d:`If it happened on a day, it belongs on the timeline. If it is a fact about the product, put it here.`},
+  {c:C4,t:'Files',v:['card','d1','files'],f:'#detailOverlay .modal',
+   b:`Files you add here are saved into our normal SharePoint folders, renamed with the ref code and date, and linked to the card.`,
+   n:[[spSec('margin'),'Margin Sheets','Go into the folder for that category. Birlea, JFS, W&G, SleepSoul, Happy Beds and BHF have one. Other categories show a message instead.'],
+      ['#spDrop-margin','Add a file','Drag it in or click. The tracker does the renaming for you.'],
+      [inBody('#detailBody a.btn','Open in'),'Open in Excel','Opens the SharePoint copy, so your changes save back for everyone.'],
+      [spSec('spec'),'Spec Forms','Excel or PDF.'],[spSec('quote'),'Quotations','Any type of file.'],[spSec('request'),'Sales Request Files','Files that came in with a request.']],
+   d:`The ✕ beside a file only removes the link from the tracker. The file itself stays in SharePoint.`},
+  {c:C4,t:'Connecting your SharePoint folders',v:['card','d1','files'],f:'#spStatus-margin',
+   b:`Needed once for each folder on your computer before you can upload. It works in <b>Chrome or Edge on a computer</b>, and the folders must already be synced through OneDrive.`,
+   n:[['#spStatus-margin','Connect folder','Click it and choose the folder it names. If you pick the wrong one, it tells you which one it needs.'],
+      ['','The four folders to connect',`Margin sheets: <b>${SP_TARGETS.margin.rootHint}</b><br>Spec forms: <b>${SP_TARGETS.spec.rootHint}</b><br>Quotations: <b>${SP_TARGETS.quote.rootHint}</b>. This also covers sales request files.<br>Media: <b>${SP_TARGETS.media.rootHint}</b>`],
+      ['','Reconnect folder','The browser sometimes asks for permission again. Click Reconnect and allow it.']],
+   d:`On a new computer, or after time away, do this first. Open any card, go to Files and then Media, and connect all four.`},
+  {c:C4,t:'Media',v:['card','d1','images'],f:'#detailOverlay .modal',
+   b:`Photos and MP4 videos of samples, saved to SharePoint and linked here.`,
+   n:[['#dropZone','Add photos','Drag them in, click to browse, or copy an image and press Ctrl+V. Up to 50 MB each.'],['#imageGrid .img-thumb','Thumbnails','Click to see it full size. Hover for the ✕, which removes it from the card but not from SharePoint.'],
+      ['#spStatus-media','Media folder','Has its own connection, like Files.']],
+   d:`From Outlook, right-click the picture, choose Copy, then press Ctrl+V on this tab. If pictures show “Sign in to SharePoint”, click the button that appears above them.`},
+  {c:C4,t:'Looking at photos',v:['lightbox'],
+   n:[['.img-toolbar button:nth-child(1)','Zoom in',''],['.img-toolbar button:nth-child(2)','Zoom out',''],['.img-toolbar button:nth-child(3)','Reset','Back to normal size.'],['.img-nav-next','Next photo','The arrow keys do this too.'],['.img-toolbar button:last-child','Close','Or press Escape.']]},
+  {c:C4,t:'Archive, duplicate and delete',v:['card','d1','timeline'],f:'#detailFooter',
+   b:`At the bottom of the Timeline tab.`,
+   n:[[foot('Delete'),'Delete','Permanently removes the card and its history. It asks you to confirm.'],[foot('Archive'),'Archive','Puts it away safely. You can bring it back.'],[foot('Duplicate'),'Duplicate','Copies the card, for example for a new version of a product.']]},
+  {c:C4,t:'Duplicating an item',v:['dup'],f:'#dupOverlay .modal',
+   b:`The copy gets its own ref code and is completely separate from the original. The timeline, notes, suppliers, status and deadlines come with it. Uploaded files and photos do not.`,
+   n:[['#dup-name','New name','Change this so the two are easy to tell apart.'],['#dupSaveBtn','Create Copy','']]},
+
+  // ── QC ──
+  {c:C5,t:'The QC Tracker page',v:['page','qc'],f:'#pageQC .logi-table-wrap',
+   b:`Every item with the status QC. Inspection details come in from <b>Qarma</b>, so there is nothing to type on this page.`,
+   n:[['#qcBody tr:last-child td:nth-child(4)','Order number','The order being inspected.'],['#qcBody tr:last-child td:nth-child(5)','Inspector','Who is doing the inspection.'],['#qcBody tr:last-child td:nth-child(6)','Inspection date',''],
+      ['#qcBody tr:last-child td:nth-child(7)','Conclusion','Pending, Approved or Rejected. If any one SKU is rejected, the whole item shows Rejected.'],
+      ['#qcBody tr:last-child td:nth-child(9)','Days','How long until the inspection. A plus sign means the date has passed.'],
+      ['#qcSearch','Search and sort','Same as the main list. An Open button appears on the row once there is a Qarma report.']],
+   d:`Approved? Open the card, change the status to Loaded / Shipped once it is on a container, and add a timeline line.`},
+  {c:C5,t:'The QC tab on a card',v:['card','q1','qc','qc'],f:'#detailOverlay .modal',
+   b:`This is where you tell the tracker which samples belong to the item.`,
+   n:[['#qc-code-list .qc-code-row','Sample codes','Enter the SAM code for each product. The results fill in from Qarma.'],
+      [inBody('#detailBody .btn','Add sample code'),'Add sample code','One line for each SKU.'],
+      ['.qc-round-toggle','Rounds','If something failed, each inspection has its own number. Round 2 shows only what failed in round 1.'],
+      ['.qc-results-wrap','Results','Result for each SKU, with a link to the Qarma report.'],['.qc-round-meta','Inspection details','Order, inspector and date.'],[foot('Save changes'),'Save changes','Press this after adding codes or a container.']]},
+  {c:C5,t:'Will it make the container?',v:['card','q1','qc','qc'],f:'.logistics-box',
+   b:`Enter the container you hope it will ship on, and the tracker compares the inspection date with the ship date in Business Central.`,
+   n:[['#ef-qc-planned-container','Planned container','The container number.'],['#qc-container-status','The answer','Green is approved and on track. Amber means there is still time. Red means the inspection is too late, so arrange a new container.']],
+   d:`Check this whenever an inspection is booked or moved. It gives you the earliest warning of a missed container.`},
+
+  // ── Logistics ──
+  {c:C6,t:'The Logistics page: containers',v:['page','logistics'],f:'#pageLogistics .logi-table-wrap',
+   b:`Every item with the status Loaded / Shipped that is coming by container, soonest first.`,
+   n:[['#logisticsBody tr:last-child td:nth-child(4)','Container number',''],['#logisticsBody tr:last-child td:nth-child(5)','Transfer order','Comes from Business Central.'],['#logisticsBody tr:last-child td:nth-child(6)','Ship date',''],
+      ['#logisticsBody tr:last-child td:nth-child(7)','Receipt date','When it is due with us. Red if the date has passed.'],['#logisticsBody tr:last-child td:nth-child(8)','Days until arrival','Green is more than five days, amber is close, a plus sign means late.'],
+      ['#logisticsBody tr:last-child .arrived-check','Arrived','Tick it when it lands. The row fades but stays until you archive it.'],['#logisticsBody tr:last-child .btn-xs','Archive','Puts the whole item card away.']],
+   d:`Dates update by themselves from Business Central about every five minutes while someone has the tracker open.`},
+  {c:C6,t:'Airmail and couriers',v:['page','logistics'],f:()=>$('airmailBody').closest('.logi-table-wrap'),
+   b:`Samples and parcels sent by courier.`,
+   n:[['#airmailBody tr:nth-child(2)','A shipment','Either an item card sent by air, or a separate parcel someone has logged.'],['#airmailBody tr td:nth-child(5)','Tracking number','Copy it into the courier’s website.'],
+      [inBody('#airmailBody td span','→'),'Linked item','The small arrow shows which item card the parcel belongs to.'],['#airmailBody .arrived-row','Arrived','Ticked rows fade.'],
+      ['.logi-section-title .btn','Add standalone airmail','For a parcel that is not an item card of its own.']]},
+  {c:C6,t:'Logging a parcel',v:['airmail'],f:'#airmailOverlay .modal',
+   b:`For fabric swatches, handles, sample parts and anything similar.`,
+   n:[['#am-name','Shipment name','What is in the parcel.'],['#am-courier-wrap','Courier','Pick from the list or type a new one.'],['#am-tracking','Tracking number',''],
+      ['#am-linked-item','Link to item card','Worth doing. The parcel then shows on that card in its own Airmail tab.'],['#am-receipt','Expected receipt date','Puts it on the calendar.'],['#airmailSaveBtn','Save Shipment','']]},
+  {c:C6,t:'The parcel on the item card',v:['card','d1','airmail'],f:'#detailOverlay .modal',
+   b:`Once a parcel is linked, the card gets this tab, so anyone opening the item can see what is on its way.`,
+   n:[['#tabAirmail','Airmail tab','Only shows when something is linked.'],['.airmail-card','The parcel','Courier, tracking, dates and days remaining.']]},
+  {c:C6,t:'Search, sort and export',v:['page','logistics'],f:'#pageLogistics .logi-toolbar',
+   n:[['#logisticsSearch','Search','Name, supplier, ref code, container, transfer order or tracking number.'],['#logisticsSort','Sort','Arrival, category, supplier or date. This sorts the container table. Airmail always shows the soonest first.'],
+      ['#logisticsExportBtn','Export to Excel','Downloads both tables as you see them, with the sample SKUs, descriptions and quantities under each item.']],
+   d:`Use the export when someone asks for a shipping update.`},
+  {c:C6,t:'The Logistics tab on a card',v:['card','l1','logistics','logistics'],f:'#detailOverlay .modal',
+   b:`Add the sample SKU and Business Central does the rest. The greyed boxes fill themselves in.`,
+   n:[['#logi-toggle-container','Container or Airmail','Choose how it is travelling.'],['#sku-pills','Sample SKUs','Type one and press Enter. The first SKU is the one used to find the shipment.'],
+      ['#ef-container','Container number','Type it only if it has not been found from the SKU.'],['#ef-transfer-order','Transfer order','Filled in for you.'],['#ef-ship-date','Ship date','Filled in for you.'],['#ef-transfer','Receipt date','Filled in for you.'],
+      ['#bc-lookup-status','Where the dates came from','Transfer order first, as it is the most accurate. Then the posted shipment, then the planned one.'],[foot('Save changes'),'Save changes','']],
+   d:`If it says no data found yet, save what you have. It fills in by itself once Business Central has it. If a date looks wrong, it needs correcting in Business Central.`},
+
+  // ── Calendar ──
+  {c:C7,t:'The month view',v:['page','calendar'],
+   b:`Every deadline, inspection and arrival in one place. You do not add things here. They come from the item cards and parcels.`,
+   n:[['.cal-nav','Change month',''],['.cal-today-btn','Today','Back to this month.'],['.cal-legend','Types','Click one to hide or show it. Purple is samples, orange quotes, green QC, pink airmail, blue containers.'],
+      ['.cal-cell.today','Today','Outlined in blue. Click any day to see it in full.'],['.cal-pill.draggable:not(.done)','A deadline','Drag it to another day to move it. This changes the date on the card. Arrivals and inspections cannot be dragged.']],
+   d:`Look at the week ahead every Monday. The To-Do type is for tasks with a date. Tasks from the to-do list have no date, so they do not show here.`},
+  {c:C7,t:'A single day',v:['day'],f:'#calDayOverlay .modal',
+   b:`Click a day to open it.`,
+   n:[['#calDayBody .cal-ev-row:has([title="Mark deadline complete"])','What is due','The item, and the supplier and type of deadline.'],['#calDayBody .cal-ev-btn[title="Mark deadline complete"]','Tick','Marks the deadline complete.'],['#calDayBody .cal-ev-btn[title="Open item card"]','Open','Goes to the item card.']]},
+
+  // ── To-do ──
+  {c:C8,t:'The shared task list',v:['todo',false],f:'#todoPanel',
+   b:`For jobs that are not about one item’s progress. Everyone sees the same list.`,
+   n:[['#todoList .assigned-beth','A task','Coloured by person: green for Beth, blue for Syrus, red for Michael.'],['#todoList .todo-checkbox','Tick','Done, but still listed.'],['#todoList .assigned-syrus .todo-assignee-select','Assign','Pass it to someone else.'],
+      ['.todo-add-row','Add a task','Type it, pick who it is for, press Enter.'],['#todoStats','Progress','How many are finished.'],['.todo-toolbar','Tools','Bold and italic change the last task on the list. “All done” ticks everything and “Clear done” deletes the ticked ones, for everyone.']],
+   d:`The red number on the To-Do button counts unfinished tasks for the whole team, plus any report due today.`},
+  {c:C8,t:'Weekly reports',v:['todo',true],f:'.reports-section',
+   b:`Reports that are due on the same day each week.`,
+   n:[['#reportList .report-item','A report','Shows its day. A red exclamation mark means it is due today.'],['#reportList .todo-checkbox','Tick when sent','The tick stays until someone clears it, so untick it ready for the next week.'],['#reportAddRow','Add a report','Give it a name and a day.']]},
+
+  // ── Requests ──
+  {c:C9,t:'What Requests are',v:['page','requests'],
+   b:`Sales and Customer Service used to email us their requests. They now use their own <b>Request page</b>, and everything lands here. They can follow progress and message us there too.`,
+   n:[['#reqBody tr:nth-child(1)','A new request','Bold with a blue edge means new or has something unread. New ones sit at the top.'],['#reqBody tr:nth-child(2) .rq-ref','Ref','The request number, or the item’s ref code once a card is linked.'],
+      ['#reqBody tr:nth-child(1) td:nth-child(5)','Status','Follows the linked item card, so you only update one place.'],['#reqBody tr:nth-child(1) td:nth-child(7)','Assigned to','Who in buying is dealing with it.'],
+      ['#reqBody tr:nth-child(2) td:nth-child(8)','Last actioned','Days since the last timeline entry or message.'],['#reqDeptSeg','Team','Show only Sales or only Customer Service.'],['#reqStatusSeg','Open or Closed','Finished requests are under Closed.'],['#reqSearch','Search','By ref, customer, title or person.']],
+   d:`Click the blue edge of a row to mark it unread again, if you have read it but need to come back to it.`},
+  {c:C9,t:'Picking up a new request',v:['req','r2','details'],f:'#reqOverlay .modal',
+   b:`What to do when one arrives.`,
+   n:[['.rq-kv','The details','Customer, type, who asked and when.'],['#rqBody>.rq-desc','What they want','In their own words.'],['#rqAssignWrap','Assign it','Choose a name, or click “Me”.'],
+      ['#rqFooter .btn:first-child','Acknowledge','Lets them know we have seen it. If nobody has it, it becomes yours.'],['#rqBody .btn[onclick^="createItemFromRequest"]','Create item card','Opens a new card with the details already filled in and linked to the request.'],
+      ['#rqFooter .btn[onclick^="deleteRequest"]','Delete','Removes it for them as well. Only for mistakes or duplicates.']],
+   d:`Acknowledge first, then create the item card. The requester can see the card’s progress from then on.`},
+  {c:C9,t:'Requests and item cards',v:['req','r1','details'],f:'#reqOverlay .modal',
+   b:`One request can have several item cards, for example one for each bed.`,
+   n:[['#rqItemRef','Item ref code','Click to copy for your emails.'],['#rqBody .rq-link','Linked card','Click to open it. Its status and days inactive show here too.'],['#rqBody .btn[onclick^="openReqLink"]','Link existing','If you had already started the work.'],['.rq-notes','Emails sent','A record of what they have been emailed.']],
+   d:`The requester and the rest of their department can read the <b>full timeline</b> of a linked card. Keep cost prices and private comments out of timeline entries on those items.`},
+  {c:C9,t:'Linking a card you already have',v:['reqLink'],f:'#reqLinkOverlay .modal',
+   n:[['#rlSearch','Search','Name, ref code or supplier.'],['#rlArchived','Include archived','If it has been put away.'],['#rlList .rq-pick','Click to link','It links straight away. You can unlink it again from the request.']]},
+  {c:C9,t:'Messages',v:['req','r1','messages'],f:'#reqOverlay .modal',
+   b:`A chat with the person who asked. Use this rather than email, so the conversation stays with the request.`,
+   n:[['#rqMsgs .rq-msg:nth-child(2)','Their messages','On the left. Anything from you is on the right.'],['#rqMsgs .rx-bar','Reactions','Hover over a message to react, instead of sending “thanks”.'],['#rqMsgs .rq-msg-x','Remove','Takes one of our messages away for both sides.'],
+      ['.rq-attach','Attach files','Saved to SharePoint. You can also paste or drag them in.'],['#rqReplyBox .emo-btn','Emoji',''],['#rqMsgText','Write a reply','Ctrl+Enter sends it.'],['#rqBody .btn[onclick="openReqNotify()"]','Notify','Email them about an update. More on this next.']],
+   d:`Sending a message also emails them by itself. To avoid flooding people, no second automatic email goes out for that request within 24 hours unless they have opened it since.`},
+  {c:C9,t:'Notify: send them an email',v:['reqNotify'],f:'#reqNotifyOverlay .modal',
+   b:`For when you want to be sure Sales see something. It emails them a link straight to the request, even if one has already gone out that day.`,
+   n:[['.rq-type-opts','What changed','A new message, a timeline update or a new file.'],['#rnfNote','Note','An optional line to include.'],['#rnfSendBtn','Send email','Goes straight away.'],['#rnfHistory','Emails sent','Check here before sending another.']],
+   d:`Notify only emails <b>Sales</b>. Customer Service are only emailed when you send a message, so write to them in Messages instead.`},
+  {c:C9,t:'Request action: when you need something back',v:['reqAct'],f:'#reqActOverlay .modal',
+   b:`If you cannot carry on until they do something, use this rather than an ordinary message.`,
+   n:[['#raIns','What they need to do','Be specific. One open action at a time for each request.'],['#raDrop','Files','Anything they need to look at.'],['#raSaveBtn','Send action','It stands out at the top of their request until they mark it done, and shows in red in the chat.']],
+   d:`Sales are emailed about actions. Customer Service are emailed about the message that goes with it.`},
+  {c:C9,t:'Files on a request',v:['req','r1','files'],f:'#reqOverlay .modal',
+   b:`Everything sent with the request, shared in messages or saved on the linked card.`,
+   n:[['#rqThumbs','Sent with the request','Click to open.'],['#rqBody .btn[onclick^="copyRequestFilesToSp"]','Copy to SharePoint','Moves their files onto the item card: photos into Media, the rest into Files. You are also asked when you create the card.']]},
+  {c:C9,t:'Completing a request',v:['reqDone'],f:'#reqDoneOverlay .modal',
+   b:`Click “Mark complete” on the request when the work is finished.`,
+   n:[['#rdNotes','Details for the requester','The answer, prices or next steps. They see this on their page.'],['#rdDrop','Files','Anything they should be able to download.'],['#rdSaveBtn','Complete request','Moves it to Closed. You can reopen it later.']],
+   d:`Completing a request does not change the item card. Finish or archive that separately.`},
+  {c:C9,t:'Raising a request for someone',v:['reqNew'],f:'#reqNewOverlay .modal',
+   b:`If someone still emails or asks in person, log it here so it is not lost. It appears on their Request page straight away.`,
+   n:[['#rnWho','Requested by','The person who asked.'],['#rnType','Type','New product, margin sheet, BC set up, PIM or customer service. The boxes below change to suit.'],['#rnCustomer','Customer','Sets the category when you create the card.'],['#rnTitle','Title',''],['#rnDesc','Details',''],['#rnAssign','Worked on by','You, unless you change it.'],['#rnSaveBtn','Create request','']]},
+  {c:C9,t:'Messages on the item card',v:['card','d3','timeline'],f:'#detailOverlay .modal',
+   b:`When a card is linked to a request, you can do all of this without leaving the card.`,
+   n:[['#tabReqmsgs','Messages tab','The same chat. Reply from here if you prefer.'],['.tentry.msg-entry','Messages in the timeline','Shown with a dashed edge, so the full story is in one place. Click one to open the chat.']]},
+
+  // ── Emails ──
+  {c:C10,t:'How supplier emails get here',v:['emails'],
+   b:`Put an item’s ref code in the email subject and the tracker collects the conversation for you, both what you send and what comes back.`,
+   n:[['.em-group','One box per item','All the new emails for that item together.'],['.em-ghead .em-ref','Ref code','This is what matches an email to a card. Replies on the same conversation are matched as well.'],['.em-row','An email','A down arrow means received, an up arrow means sent.'],['#emailSearch','Search','By ref, item, sender or subject.']],
+   d:`Always start a supplier email with the ref code in the subject. That one habit makes this whole page work.`},
+  {c:C10,t:'Reading an email and using the suggestion',v:['emails','e1'],f:'.em-group',
+   b:`About once an hour, each new email gets a short suggested update. You decide whether it goes on the timeline.`,
+   n:[['.em-body','The email','Click a row to read it in full.'],['.em-sline .em-stxt','Suggested update','One line, ready for the timeline.'],['.em-sline .btn:not(.btn-ghost)','Tick','Adds it, dated the day the email arrived.'],['.em-sline .btn-ghost','Pencil','Change the wording first.'],
+      ['.em-ghead .btn[onclick^="emailAcceptAll"]','Accept all','Adds every ticked suggestion for this item, one entry per email.'],['.em-row input[type=checkbox]','Tick box','Untick an email to leave it out of Accept all.'],['.em-acts .btn','Dismiss','Not needed, or already on the timeline.']],
+   d:`Read each suggestion before accepting it. Check dates and quantities in particular. Anything not dealt with is cleared after seven days. The original stays in Outlook.`},
+  {c:C10,t:'Suggested deadlines',v:['emails'],f:'.em-dline',
+   b:`If an email mentions a date, the tracker can suggest adding, moving or completing a deadline.`,
+   n:[['.em-dline','The suggestion','What would change and why.'],['.em-dline .btn:nth-of-type(1)','Tick','Updates the deadline on the item card.'],['.em-dline .btn:nth-of-type(2)','Pencil','Check or change it first.'],['.em-dline .btn:nth-of-type(3)','Cross','Not needed.'],['.em-ghead .btn[onclick^="openDeadlineModal"]','Add deadline','Add one yourself while you are reading.']]},
+  {c:C10,t:'No suggestion yet, or no match',v:['emails'],f:'#emailList',
+   n:[['.em-sline.muted','Waiting for a suggestion','It comes on the next hourly run. Click Write if you would rather do it now.'],['.em-group.unmatched','Unmatched emails','The code in the email does not belong to any item, usually a typing mistake or an old code.'],['.em-assign','Assign to item','Pick the right card. The tracker remembers that code, so later emails go there by themselves.']],
+   d:`Aim to leave this page empty at the end of the day.`},
+  {c:C10,t:'Emails on the item card',v:['card','d1','emails'],f:'#detailOverlay .modal',
+   b:`The same emails and buttons, for this item only.`,
+   n:[['#tabEmails','Emails tab','The number is how many are new.'],['#detailBody .em-hint .em-ref','Extra codes','Other codes you have pointed at this item. The ✕ stops it.']],
+   d:`Once an email is added to the timeline it leaves the tracker. The timeline line is the record, and the email is still in Outlook.`},
+
+  // ── Putting it together ──
+  {c:C11,t:'A typical morning',v:['page','main'],
+   b:`A quick routine that keeps everything up to date.`,
+   n:[['#reqPageBtn','Requests','Acknowledge anything new and answer messages.'],['#emailPageBtn','Emails','Accept, edit or dismiss what came in overnight.'],['#summaryCards .card.chase','Chase ASAP','Work down the list. Contact the supplier, then add a timeline line.'],['#calendarBtn','Calendar','See what is due today and this week.'],['#todoPanelBtn','To-Do','Check for anything with your name on it.']]},
+  {c:C11,t:'During the day',v:['card','d1','timeline'],f:'#detailOverlay .modal',
+   b:`Whenever you do something on an item:`,
+   n:[['#detailSub span:first-child','Email with the ref code','Copy it into the subject line.'],['#entryNote','Add a timeline line','What you did, or what you heard.'],['#entryDlBtn','Set a deadline','Whenever a supplier gives you a date.'],['#tabFiles','Save the file','Quotes, margin sheets and spec forms go on the card.'],['#tabEdit','Move the status','When it reaches the next step.']]},
+  {c:C11,t:'From request to delivery',v:['page','main'],
+   b:`How the parts join up, using one product as an example.`,
+   n:[['','Request arrives','Acknowledge it and create the item card.'],['','Quoting','Email suppliers with the ref code. Set a quote deadline. Save quotes and the margin sheet in Files.'],['','Sampling','Set a sample deadline, log the parcel and add photos in Media.'],
+      ['','Approval and spec forms','Move the status, and note what was decided.'],['','QC','Add the SAM codes and the planned container. Results come from Qarma.'],['','Loaded / Shipped','Add the SKU. Dates come from Business Central.'],['','Arrived','Tick it, complete the request and archive the card.']]},
+  {c:C11,t:'Things worth remembering',v:['page','main'],
+   n:[['','Timeline first','It is the only thing that resets days inactive, and what everyone reads.'],['','Press Save','Edit, Notes, QC and Logistics do not save by themselves.'],['','Can’t find an item?','Check the QC and Logistics pages, the All Customers and Exclusive buttons, your filters, and the archive.'],
+      ['','Sales can read linked timelines','Write them as if the requester is reading, because they can.'],['','Archive, don’t delete','Deleting cannot be undone.'],['','Uploads not working?','Use Chrome or Edge on a computer, and reconnect the folder. If it is stuck, close every tracker tab, quit the browser fully and reopen it.']],
+   b:`That is everything. Press <b>Finish</b> to go back to the live tracker. You will find this walkthrough under <b>⋯</b> whenever you need it.`}
+  ];
+}
 </script>
 </body>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
